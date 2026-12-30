@@ -16,10 +16,6 @@ export const chat = new Hono<AppContext>()
 
 type Input = { conversationId?: unknown; content?: unknown; model?: unknown; provider?: unknown; regenerate?: unknown }
 
-// Replies in flight per user in this isolate (start times, so a slot that was
-// never released still expires). A cheap brake on a tab that fires requests
-// in parallel; the daily limit and the key's own spend limits are the real
-// ceilings.
 const inflight = new Map<string, number[]>()
 const MAX_INFLIGHT = 2
 const INFLIGHT_TTL = 5 * 60_000
@@ -30,9 +26,6 @@ const inflightCount = (owner: string) => {
   return live.length
 }
 
-// A write that does not complete in this long means the reader is gone:
-// runtimes do not all report a closed connection, and a blocked write would
-// otherwise hold the upstream request (and the credits it spends) open.
 const WRITE_TIMEOUT = 10_000
 
 chat.post('/', async (c) => {
@@ -59,7 +52,6 @@ chat.post('/', async (c) => {
     return c.json({ error: 'limit', message: `You have reached today's limit of ${DAILY_MESSAGE_LIMIT} replies.`, resetsAt: utcDay().end }, 429)
   }
 
-  // The conversation: existing, or created from this first message.
   const t = now()
   let conversationRow = input.conversationId
     ? await db.prepare(`SELECT * FROM conversations WHERE owner_sub = ? AND id = ?`).bind(owner, input.conversationId).first<Record<string, unknown>>()
@@ -82,11 +74,10 @@ chat.post('/', async (c) => {
   } else {
     conversationRow.model = model
     conversationRow.updated_at = t
-    statements.push(db.prepare(`UPDATE conversations SET model = ?, updated_at = ? WHERE owner_sub = ? AND id = ?`).bind(model, t, owner, input.conversationId))
+    statements.push(db.prepare(`UPDATE conversations SET model = ?, updated_at = ? WHERE owner_sub = ? AND id = ?`).bind(model, t, owner, conversationRow.id))
   }
   const conversation = mapConversation(conversationRow)
 
-  // History the model sees, oldest first, bounded.
   const history = (
     await db
       .prepare(`SELECT * FROM messages WHERE owner_sub = ? AND conversation_id = ? ORDER BY created_at DESC LIMIT ?`)
@@ -96,7 +87,6 @@ chat.post('/', async (c) => {
 
   let userMessage: Message
   if (regenerate) {
-    // Drop everything after the last user message and answer it again.
     const lastUser = [...history].reverse().find((m) => m.role === 'user')
     if (!lastUser) return c.json({ error: 'conversation', message: 'Nothing to regenerate.' }, 400)
     userMessage = lastUser
@@ -109,8 +99,6 @@ chat.post('/', async (c) => {
     )
     history.push(userMessage)
   }
-  // The reply's row exists from the start (empty), so it counts toward today's
-  // limit while streaming and the app knows its id before the first token.
   const assistantMessageId = id()
   const replyAt = t + 1
   statements.push(
@@ -130,10 +118,6 @@ chat.post('/', async (c) => {
 
   c.header('Cache-Control', 'private, no-store')
   return streamSSE(c, async (stream) => {
-    // The whole reply runs under waitUntil: when the reader goes away the
-    // runtime drops the request's other work, and this is what stops the
-    // upstream request and records what arrived. It is registered before
-    // the first byte is sent.
     const work = generate(stream)
     c.executionCtx.waitUntil(work)
     await work
@@ -143,8 +127,6 @@ chat.post('/', async (c) => {
     const controller = new AbortController()
     let text = ''
     let gone = false
-    // Resolves false once the reader has stopped taking data: the runtime
-    // cancelled the stream, or a write sat unanswered for WRITE_TIMEOUT.
     const send = (event: ChatEvent) => {
       let timer: ReturnType<typeof setTimeout> | undefined
       return Promise.race([
@@ -157,7 +139,6 @@ chat.post('/', async (c) => {
     const save = (interrupted: boolean) =>
       db.prepare(`UPDATE messages SET content = ?, interrupted = ? WHERE owner_sub = ? AND id = ?`).bind(text, interrupted ? 1 : 0, owner, assistantMessageId).run()
     const discard = () => db.prepare(`DELETE FROM messages WHERE owner_sub = ? AND id = ?`).bind(owner, assistantMessageId).run()
-    // The user stopped or left: stop upstream, keep what arrived (or nothing).
     const abandon = async () => {
       if (gone) return
       gone = true
@@ -169,8 +150,6 @@ chat.post('/', async (c) => {
     try {
       if (!(await send({ type: 'start', conversation, userMessage, assistantMessageId }))) return await abandon()
       const useFreebuff = resolvedProvider === 'freebuff' && isModelId(model) && aiConfigured(c.env)
-      // Catalog ids carry a provider prefix (e.g. "openrouter:google/..."),
-      // but providers expect the bare model name, so strip it here.
       const providerModel = (m: string, p: string) => (m.startsWith(`${p}:`) ? m.slice(p.length + 1) : m)
       const externalModel = providerModel(model, resolvedProvider === 'freebuff' ? 'server' : resolvedProvider)
       const stream = useFreebuff
@@ -189,8 +168,6 @@ chat.post('/', async (c) => {
       if (gone) return
       const failure = error instanceof AiError ? error : new AiError('unavailable', 'Something went wrong. Try again.', 502)
       if (!(error instanceof AiError)) console.error(error)
-      // If the chosen provider failed (busy/network/unavailable), try the other
-      // configured providers (remote <-> local/hosted) before giving up.
       const tried = new Set<string>([resolvedProvider])
       const order: (ExternalProvider | 'freebuff')[] = []
       if (isModelId(model) && aiConfigured(c.env)) order.push('freebuff')
