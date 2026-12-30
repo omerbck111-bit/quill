@@ -1,8 +1,3 @@
-// The AI client. Supports multiple remote providers (Freebuff/OpenAI-compatible
-// and Anthropic) with retry + backoff on transient failures, plus health checks
-// that let the client fall back to local AI when every remote is busy.
-// Keys are read from env here and nowhere else.
-
 import { FREEBUFF_API_URL, MAX_OUTPUT_TOKENS, MODELS, RETRY_BASE_DELAY, RETRY_MAX_ATTEMPTS, type ModelId } from '../shared/config'
 import type { Env } from './env'
 
@@ -30,7 +25,6 @@ function headers(env: Env): HeadersInit {
 
 export const isModelId = (value: unknown): value is ModelId => MODELS.some((m) => m.id === value)
 
-// ---- model capabilities (Freebuff) ----
 type Capabilities = { streaming: boolean }
 const MODELS_TTL = 10 * 60_000
 let modelCache: { at: number; models: Map<string, Capabilities> } | undefined
@@ -128,7 +122,6 @@ async function* readSse(response: Response, signals: { client?: AbortSignal; tim
   }
 }
 
-// ---- Freebuff / OpenAI-compatible provider ----
 async function* completeFreebuff(env: Env, input: { model: ModelId; messages: ChatMessage[]; signal?: AbortSignal }): AsyncGenerator<string> {
   const capabilities = await availableModels(env)
   const stream = capabilities?.get(input.model)?.streaming ?? false
@@ -160,12 +153,10 @@ async function* completeFreebuff(env: Env, input: { model: ModelId; messages: Ch
   yield* readSse(response, { client: input.signal, timeout })
 }
 
-// ---- Anthropic provider ----
 async function* completeAnthropic(env: Env, input: { messages: ChatMessage[]; signal?: AbortSignal }): AsyncGenerator<string> {
   if (!env.ANTHROPIC_API_KEY) throw new AiError('not_configured', 'Anthropic is not configured.', 503, false)
   const timeout = AbortSignal.timeout(240_000)
   const signal = input.signal ? AbortSignal.any([input.signal, timeout]) : timeout
-  // Separate system message.
   const system = input.messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n')
   const msgs = input.messages.filter((m) => m.role !== 'system').map((m) => ({ role: m.role, content: m.content }))
 
@@ -194,7 +185,6 @@ async function* completeAnthropic(env: Env, input: { messages: ChatMessage[]; si
     if (response.status >= 500) throw new AiError('unavailable', 'Anthropic is unavailable right now.', 503, true)
     throw new AiError('unavailable', detail || 'Anthropic request failed.', response.status, false)
   }
-  // Read SSE deltas.
   if (!response.body) throw new AiError('malformed', 'No reply body.', 502, true)
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader()
   let buffer = ''
@@ -228,7 +218,6 @@ async function* completeAnthropic(env: Env, input: { messages: ChatMessage[]; si
   }
 }
 
-// ---- public complete() with retry + fallback ----
 export async function* complete(env: Env, input: { model: ModelId; messages: ChatMessage[]; signal?: AbortSignal }): AsyncGenerator<string> {
   const providers: (() => AsyncGenerator<string>)[] = []
   if (env.OPENAI_API_KEY) providers.push(() => completeFreebuff(env, input))
@@ -258,9 +247,7 @@ export async function* complete(env: Env, input: { model: ModelId; messages: Cha
   throw lastError ?? new AiError('unavailable', 'All providers are unavailable right now. Try again shortly.', 503, true)
 }
 
-// ---- status / health ----
 export type ProviderStatus = { remote: boolean; anthropic: boolean; ollama: boolean; aiServer: boolean; openrouter: boolean }
-
 
 export async function providerStatus(env: Env): Promise<ProviderStatus> {
   const status: ProviderStatus = {
@@ -277,7 +264,6 @@ export async function providerStatus(env: Env): Promise<ProviderStatus> {
   } catch {
     status.ollama = false
   }
-  // Server (OpenAI-compatible)
   if (env.AI_SERVER_URL) {
     try {
       const r = await fetch(`${env.AI_SERVER_URL.replace(/\/$/, '')}/models`, { headers: env.AI_SERVER_API_KEY ? { authorization: `Bearer ${env.AI_SERVER_API_KEY}` } : {}, signal: AbortSignal.timeout(3000) })
@@ -289,10 +275,10 @@ export async function providerStatus(env: Env): Promise<ProviderStatus> {
       } catch { status.aiServer = false }
     }
   }
-  // OpenRouter
-  if (env.OPENROUTER_API_KEY) {
+  const orKeys = (env.OPENROUTER_API_KEYS || env.OPENROUTER_API_KEY || '').split(',').map((k) => k.trim()).filter(Boolean)
+  if (orKeys.length > 0) {
     try {
-      const r = await fetch(`${(env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/$/, '')}/models`, { headers: { authorization: `Bearer ${env.OPENROUTER_API_KEY}` }, signal: AbortSignal.timeout(5000) })
+      const r = await fetch(`${(env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/$/, '')}/models`, { headers: { authorization: `Bearer ${orKeys[0]}` }, signal: AbortSignal.timeout(5000) })
       status.openrouter = r.ok
     } catch { status.openrouter = false }
   }
