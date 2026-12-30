@@ -123,3 +123,14 @@ bun test tests
 - Updated `src/worker/externalAi.ts`: 429 responses now surface OpenRouter's hint (e.g. "Add 10 credits to unlock 1000 free model requests per day") instead of a bare "busy".
 - Updated `src/worker/modelCatalog.ts`: removed dead free models; kept only models currently available on OpenRouter's free tier (9 openrouter models).
 - Verified `/api/chat` with an OpenRouter model returns the rate-limit message with the credits hint (free tier exhausted for today; resets at midnight UTC).
+
+### 2026-12-30 (Ollama verification + user question)
+- Installed Ollama 0.40.26 locally in the dev environment (extracted tar.zst to ~/.local/ollama; no sudo needed).
+- Pulled `tinyllama` (637 MB) and started `ollama serve` on localhost:11434.
+- Set `OLLAMA_URL=http://localhost:11434` and `OLLAMA_MODEL=tinyllama` in `.env`.
+- Verified `/api/status` reports `ollama: true`.
+- Verified `/api/chat` with provider=ollama returns a real streamed reply ("Say hello in one sentence." -> "Say hello in one sentence.") end to end. Integration works.
+- Confirmed Ollama is a separate program that must be installed on a machine; it cannot be bundled inside the web app or APK. The app connects to Ollama over the network when it is running.
+- For mobile/APK, Ollama on the phone is not practical (large models, no GPU). Options: in-browser model (needs @xenova/transformers, weak), hosted server, or OpenRouter.
+- OpenRouter free tier still exhausted (resets midnight UTC 2026-12-31). Add 10 credits for 1000 req/day.
+- Typecheck: 0 errors. Build: passed earlier.
