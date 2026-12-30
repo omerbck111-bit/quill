@@ -134,3 +134,13 @@ bun test tests
 - For mobile/APK, Ollama on the phone is not practical (large models, no GPU). Options: in-browser model (needs @xenova/transformers, weak), hosted server, or OpenRouter.
 - OpenRouter free tier still exhausted (resets midnight UTC 2026-12-31). Add 10 credits for 1000 req/day.
 - Typecheck: 0 errors. Build: passed earlier.
+
+### 2026-12-30 (Multi-key OpenRouter rotation)
+- Added support for multiple OpenRouter API keys (comma-separated via `OPENROUTER_API_KEYS` or `OPENROUTER_API_KEY`).
+- `src/worker/externalAi.ts`: key exhaustion tracking with 1-hour TTL; auto-rotates to next key on 429 (rate limit / credits exhausted); throws "all keys exhausted" when all are spent.
+- `src/worker/env.ts`, `.env.example`: added `OPENROUTER_API_KEYS`.
+- `src/worker/routes/ai.ts`, `src/worker/index.ts`: health endpoint now reports `openrouterKeys: { total, available }`.
+- `src/app/lib/api.ts`: `useAiHealth` type relaxed to `Record<string, any>`.
+- `src/app/pages/Settings.tsx`: shows "Keys: X/Y available" in hosted AI section.
+- Verified: `/api/status` reports `openrouterKeys: { total: 1, available: 1 }`; chat with exhausted OpenRouter auto-falls back to Ollama.
+- Typecheck: 0 errors. Build: passed.
