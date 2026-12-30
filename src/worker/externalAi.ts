@@ -4,162 +4,177 @@ import { AiError } from './ai'
 
 export type ExternalProvider = 'ollama' | 'server' | 'openrouter'
 
-export interface ExternalConfig {
-  ollamaUrl?: string
-  ollamaModel?: string
-  serverUrl?: string
-  serverKey?: string
-  serverModel?: string
-  openrouterKey?: string
-  openrouterBaseUrl?: string
+export class ExternalAiError extends AiError {
+  constructor(code: string, message: string, status = 502, retryable = true) {
+    super(code, message, status, retryable)
+  }
+}
+
+function base(env: Env, provider: ExternalProvider): string {
+  if (provider === 'ollama') return (env.OLLAMA_URL || 'http://localhost:11434').replace(/\/$/, '')
+  if (provider === 'server') return (env.AI_SERVER_URL || '').replace(/\/$/, '')
+  return (env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/$/, '')
+}
+
+function apiKey(env: Env, provider: ExternalProvider): string | undefined {
+  if (provider === 'server') return env.AI_SERVER_API_KEY
+  if (provider === 'openrouter') return env.OPENROUTER_API_KEY
+  return undefined
 }
 
 export function externalConfigured(env: Env, provider: ExternalProvider): boolean {
-  if (provider === 'ollama') return !!env.OLLAMA_URL
-  if (provider === 'server') return !!env.AI_SERVER_URL
-  if (provider === 'openrouter') return !!env.OPENROUTER_API_KEY
-  return false
+  if (provider === 'ollama') return true
+  if (provider === 'server') return Boolean(env.AI_SERVER_URL)
+  return Boolean(env.OPENROUTER_API_KEY)
 }
 
-export function getExternalConfig(env: Env): ExternalConfig {
-  return {
-    ollamaUrl: env.OLLAMA_URL,
-    ollamaModel: env.OLLAMA_MODEL,
-    serverUrl: env.AI_SERVER_URL,
-    serverKey: env.AI_SERVER_API_KEY,
-    serverModel: env.AI_SERVER_MODEL,
-    openrouterKey: env.OPENROUTER_API_KEY,
-    openrouterBaseUrl: env.OPENROUTER_BASE_URL,
+async function* completeOllama(env: Env, input: { model: string; messages: ChatMessage[]; signal?: AbortSignal }): AsyncGenerator<string> {
+  const url = base(env, 'ollama')
+  const timeout = AbortSignal.timeout(240_000)
+  const signal = input.signal ? AbortSignal.any([input.signal, timeout]) : timeout
+  let response: Response
+  try {
+    response = await fetch(`${url}/api/chat`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ model: input.model, messages: input.messages.map((m) => ({ role: m.role, content: m.content })), stream: true }),
+      signal,
+    })
+  } catch (e) {
+    if (input.signal?.aborted) return
+    if (timeout.aborted) throw new ExternalAiError('timeout', 'Ollama took too long.', 504)
+    throw new ExternalAiError('network', 'Could not reach Ollama.', 503)
   }
-}
-
-interface StreamOpts {
-  provider: ExternalProvider
-  model: string
-  messages: ChatMessage[]
-  signal?: AbortSignal
-}
-
-function sseLine(obj: Record<string, unknown>): string {
-  return `data: ${JSON.stringify(obj)}\n\n`
-}
-
-async function* streamOllama(env: Env, opts: StreamOpts): AsyncGenerator<string> {
-  const url = (env.OLLAMA_URL || 'http://localhost:11434').replace(/\/$/, '')
-  const model = opts.model || env.OLLAMA_MODEL || 'llama3.2'
-  const res = await fetch(`${url}/api/chat`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, messages: opts.messages, stream: true }),
-    signal: opts.signal,
-  })
-  if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new AiError('unavailable', `Ollama error ${res.status}: ${text.slice(0, 200)}`, res.status)
+  if (!response.ok) {
+    let detail = ''
+    try { detail = await response.text() } catch {}
+    throw new ExternalAiError('unavailable', detail || 'Ollama request failed.', response.status)
   }
-  const reader = res.body?.getReader()
-  if (!reader) throw new AiError('unavailable', 'No response body from Ollama', 502)
-  const decoder = new TextDecoder()
-  let buffer = ''
-  while (true) {
-    const { done, value } = await reader.read()
-    if (done) break
-    buffer += decoder.decode(value, { stream: true })
-    const lines = buffer.split('\n')
-    buffer = lines.pop() || ''
-    for (const line of lines) {
-      if (!line.trim()) continue
-      try {
-        const json = JSON.parse(line)
-        if (json.message?.content) yield json.message.content
-        if (json.done) return
-      } catch {
-        // skip malformed lines
+  if (!response.body) throw new ExternalAiError('malformed', 'No reply body.', 502)
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader()
+  let buf = ''
+  try {
+    while (true) {
+      const { value, done } = await reader.read()
+      if (done) break
+      buf += value
+      let idx: number
+      while ((idx = buf.indexOf('\n')) !== -1) {
+        const line = buf.slice(0, idx).trim()
+        buf = buf.slice(idx + 1)
+        if (!line) continue
+        try {
+          const j = JSON.parse(line) as { message?: { content?: string }; done?: boolean; error?: string }
+          if (j.error) throw new ExternalAiError('unavailable', j.error, 502)
+          if (j.message?.content) yield j.message.content
+          if (j.done) return
+        } catch (e) {
+          if (e instanceof ExternalAiError) throw e
+        }
       }
     }
+  } catch (e) {
+    if (e instanceof ExternalAiError) throw e
+    if (input.signal?.aborted) return
+    if (timeout.aborted) throw new ExternalAiError('timeout', 'Ollama took too long.', 504)
+    throw new ExternalAiError('interrupted', 'Reply interrupted.', 502)
+  } finally {
+    reader.releaseLock()
   }
 }
 
-async function* streamOpenAICompatible(env: Env, opts: StreamOpts): AsyncGenerator<string> {
-  const provider = opts.provider
-  let baseUrl: string
-  let apiKey: string | undefined
-  let model = opts.model
-
-  if (provider === 'server') {
-    baseUrl = (env.AI_SERVER_URL || '').replace(/\/$/, '')
-    apiKey = env.AI_SERVER_API_KEY
-    model = model || env.AI_SERVER_MODEL || 'gpt-4o-mini'
-  } else if (provider === 'openrouter') {
-    baseUrl = (env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/$/, '')
-    apiKey = env.OPENROUTER_API_KEY
-    // OpenRouter free models must include :free suffix
-    if (!model.endsWith(':free') && !model.includes('/')) model = model + ':free'
-  } else {
-    throw new AiError('unavailable', 'Unknown provider', 400)
+async function* completeOpenAiCompatible(env: Env, provider: 'server' | 'openrouter', input: { model: string; messages: ChatMessage[]; signal?: AbortSignal }): AsyncGenerator<string> {
+  const url = base(env, provider)
+  if (!url) throw new ExternalAiError('not_configured', `${provider} is not configured.`, 503, false)
+  const key = apiKey(env, provider)
+  const timeout = AbortSignal.timeout(240_000)
+  const signal = input.signal ? AbortSignal.any([input.signal, timeout]) : timeout
+  const headers: Record<string, string> = { 'content-type': 'application/json', accept: 'text/event-stream' }
+  if (key) headers.authorization = `Bearer ${key}`
+  let response: Response
+  try {
+    response = await fetch(`${url}/chat/completions`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ model: input.model, messages: input.messages.map((m) => ({ role: m.role, content: m.content })), max_tokens: 2048, stream: true }),
+      signal,
+    })
+  } catch (e) {
+    if (input.signal?.aborted) return
+    if (timeout.aborted) throw new ExternalAiError('timeout', 'Model took too long.', 504)
+    throw new ExternalAiError('network', `Could not reach ${provider}.`, 503)
   }
-
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-  if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`
-  if (provider === 'openrouter') {
-    headers['HTTP-Referer'] = 'https://quill.app'
-    headers['X-Title'] = 'Quill'
-  }
-
-  const res = await fetch(`${baseUrl}/chat/completions`, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      model,
-      messages: opts.messages.map(m => ({ role: m.role, content: m.content })),
-      stream: true,
-    }),
-    signal: opts.signal,
-  })
-
-  if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    let hint = ''
-    if (res.status === 429) {
-      try {
-        const json = JSON.parse(text)
-        const msg = json?.error?.message || json?.message || ''
-        if (msg) hint = ` ${msg}`
-      } catch { /* ignore */ }
-      if (!hint) hint = ' Rate limit exceeded. Try again later or add credits.'
+  if (!response.ok) {
+    let detail = ''
+    try { const b = await response.json() as { error?: { message?: string } }; detail = b.error?.message ?? '' } catch {}
+    if (response.status === 429) {
+      const hint = detail || `${provider} is busy.`
+      throw new ExternalAiError('busy', hint, 429)
     }
-    throw new AiError('unavailable', `${provider} error ${res.status}:${hint}`, res.status)
+    if (response.status >= 500) throw new ExternalAiError('unavailable', `${provider} is unavailable.`, 503)
+    throw new ExternalAiError('unavailable', detail || `${provider} request failed.`, response.status, false)
   }
-
-  const reader = res.body?.getReader()
-  if (!reader) throw new AiError('unavailable', 'No response body', 502)
-  const decoder = new TextDecoder()
-  let buffer = ''
-  while (true) {
-    const { done, value } = await reader.read()
-    if (done) break
-    buffer += decoder.decode(value, { stream: true })
-    const lines = buffer.split('\n')
-    buffer = lines.pop() || ''
-    for (const line of lines) {
-      const trimmed = line.trim()
-      if (!trimmed || trimmed === 'data: [DONE]') continue
-      if (!trimmed.startsWith('data: ')) continue
-      try {
-        const json = JSON.parse(trimmed.slice(6))
-        const delta = json.choices?.[0]?.delta?.content
-        if (delta) yield delta
-      } catch {
-        // skip malformed
+  if (!response.body) throw new ExternalAiError('malformed', 'No reply body.', 502)
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader()
+  let buf = ''
+  try {
+    while (true) {
+      const { value, done } = await reader.read()
+      if (done) break
+      buf += value
+      let end: number
+      while ((end = buf.indexOf('\n\n')) !== -1) {
+        const event = buf.slice(0, end)
+        buf = buf.slice(end + 2)
+        const data = event.split('\n').filter((l) => l.startsWith('data:')).map((l) => l.slice(5).trim()).join('\n')
+        if (!data || data === '[DONE]') continue
+        try {
+          const chunk = JSON.parse(data) as { choices?: { delta?: { content?: string | null } }[]; error?: { message?: string } }
+          if (chunk.error) throw new ExternalAiError('unavailable', chunk.error.message || 'Model error.', 502)
+          const text = chunk.choices?.[0]?.delta?.content
+          if (text) yield text
+        } catch (e) {
+          if (e instanceof ExternalAiError) throw e
+        }
       }
     }
+  } catch (e) {
+    if (e instanceof ExternalAiError) throw e
+    if (input.signal?.aborted) return
+    if (timeout.aborted) throw new ExternalAiError('timeout', 'Model took too long.', 504)
+    throw new ExternalAiError('interrupted', 'Reply interrupted.', 502)
+  } finally {
+    reader.releaseLock()
   }
 }
 
-export async function* completeExternal(env: Env, opts: StreamOpts): AsyncGenerator<string> {
-  if (opts.provider === 'ollama') {
-    yield* streamOllama(env, opts)
-  } else {
-    yield* streamOpenAICompatible(env, opts)
+export async function* completeExternal(env: Env, input: { provider: ExternalProvider; model: string; messages: ChatMessage[]; signal?: AbortSignal }): AsyncGenerator<string> {
+  if (input.provider === 'ollama') yield* completeOllama(env, input)
+  else yield* completeOpenAiCompatible(env, input.provider, input)
+}
+
+export async function externalHealth(env: Env): Promise<{ ollama: boolean; server: boolean; openrouter: boolean }> {
+  const out = { ollama: false, server: false, openrouter: false }
+  try {
+    const r = await fetch(`${base(env, 'ollama')}/api/tags`, { signal: AbortSignal.timeout(3000) })
+    out.ollama = r.ok
+  } catch {}
+  if (env.AI_SERVER_URL) {
+    try {
+      const r = await fetch(`${base(env, 'server')}/models`, { headers: env.AI_SERVER_API_KEY ? { authorization: `Bearer ${env.AI_SERVER_API_KEY}` } : {}, signal: AbortSignal.timeout(3000) })
+      out.server = r.ok
+    } catch {
+      try {
+        const r = await fetch(`${base(env, 'server').replace(/\/v1$/, '')}/health`, { signal: AbortSignal.timeout(3000) })
+        out.server = r.ok
+      } catch {}
+    }
   }
+  if (env.OPENROUTER_API_KEY) {
+    try {
+      const r = await fetch(`${base(env, 'openrouter')}/models`, { headers: { authorization: `Bearer ${env.OPENROUTER_API_KEY}` }, signal: AbortSignal.timeout(5000) })
+      out.openrouter = r.ok
+    } catch {}
+  }
+  return out
 }
