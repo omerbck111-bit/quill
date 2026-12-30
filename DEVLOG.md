@@ -114,3 +114,4 @@ bun test tests
 - No models are downloaded into this project; the catalog points at models the user pulls on their own server (`ollama pull ...`) or free hosted OpenRouter models.
 - Fallback order: chosen provider -> other configured providers -> Ollama direct -> browser model -> offline.
 - Download link still at `/download` and `/downloads/quill-app.zip`.
+- Source pushed to GitHub repo `omerbck111-bit/quill` (main branch); the `/download` page now offers a one-click download from `https://github.com/omerbck111-bit/quill/archive/refs/heads/main.zip` which stays current with future commits.
