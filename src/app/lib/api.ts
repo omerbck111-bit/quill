@@ -49,13 +49,11 @@ export const useMe = () =>
     retry: false,
     staleTime: 30_000,
     refetchOnWindowFocus: true,
-    // Until an API key is configured, keep checking so the app unlocks on its
-    // own once the owner adds one.
     refetchInterval: (query) => (query.state.data && !query.state.data.capabilities.ai ? 4_000 : false),
   })
 export const useModels = () => useQuery({ queryKey: ['models'], queryFn: () => api<{ items: ModelInfo[] }>('/models'), staleTime: 60_000 })
 export const useAiCatalog = () => useQuery({ queryKey: ['ai-catalog'], queryFn: () => api<{ items: any[] }>('/ai/catalog'), staleTime: 60_000 })
-export const useAiHealth = () => useQuery({ queryKey: ['ai-health'], queryFn: () => api<Record<string, boolean>>('/ai/health'), staleTime: 30_000, refetchInterval: 30_000 })
+export const useAiHealth = () => useQuery({ queryKey: ['ai-health'], queryFn: () => api<Record<string, any>>('/ai/health'), staleTime: 30_000, refetchInterval: 30_000 })
 export const useConversations = () => useQuery({ queryKey: ['conversations'], queryFn: () => api<{ items: Conversation[] }>('/conversations') })
 export const useConversation = (id: string | undefined) =>
   useQuery({
@@ -63,7 +61,6 @@ export const useConversation = (id: string | undefined) =>
     queryFn: () => api<ConversationPage>(`/conversations/${id}`),
     enabled: Boolean(id),
     staleTime: 60_000,
-    // A missing chat is an answer, not a hiccup.
     retry: (count, error) => count < 1 && !(error instanceof ApiError && error.status < 500),
   })
 
