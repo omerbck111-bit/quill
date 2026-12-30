@@ -44,7 +44,6 @@ export function Settings() {
     <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto">
       <div className="mx-auto max-w-[640px] px-5 py-8 md:px-6 md:py-10">
         <h1 className="text-[24px] font-semibold tracking-[-0.02em]">Settings</h1>
-
         <section className="mt-8">
           <h2 className="text-[13.5px] font-semibold">Account</h2>
           <div className="mt-3 flex items-center gap-4 rounded-card bg-surface p-4 shadow-card">
@@ -63,7 +62,6 @@ export function Settings() {
             )}
           </div>
         </section>
-
         <section className="mt-8">
           <h2 className="text-[13.5px] font-semibold">Usage</h2>
           <div className="mt-3 rounded-card bg-surface p-4 shadow-card">
@@ -78,7 +76,6 @@ export function Settings() {
             </div>
           </div>
         </section>
-
         <section className="mt-8">
           <h2 className="text-[13.5px] font-semibold">Connections</h2>
           <ul className="mt-3 divide-y divide-line rounded-card bg-surface shadow-card">
@@ -94,7 +91,6 @@ export function Settings() {
             ))}
           </ul>
         </section>
-
         <section className="mt-8">
           <h2 className="text-[13.5px] font-semibold">Local AI</h2>
           <div className="mt-3 rounded-card bg-surface p-4 shadow-card">
@@ -106,36 +102,17 @@ export function Settings() {
               <Badge tone={ollama ? 'success' : 'neutral'}>{ollama ? 'Connected' : 'Not found'}</Badge>
             </div>
             <div className="mt-3 flex gap-2">
-              <input
-                value={ollamaInput}
-                onChange={(e) => setOllamaInput(e.target.value)}
-                placeholder="http://localhost:11434"
-                className="h-9 min-w-0 flex-1 rounded-tile border border-line bg-surface-2 px-3 text-[13px] text-fg outline-none focus:border-line-strong"
-              />
-              <Button
-                onClick={() => {
-                  setOllamaUrl(ollamaInput.trim() || 'http://localhost:11434')
-                  setOllama(null)
-                  void checkOllama(ollamaInput.trim() || 'http://localhost:11434').then(setOllama)
-                }}
-              >
-                Check
-              </Button>
+              <input value={ollamaInput} onChange={(e) => setOllamaInput(e.target.value)} placeholder="http://localhost:11434" className="h-9 min-w-0 flex-1 rounded-tile border border-line bg-surface-2 px-3 text-[13px] text-fg outline-none focus:border-line-strong" />
+              <Button onClick={() => { setOllamaUrl(ollamaInput.trim() || 'http://localhost:11434'); setOllama(null); void checkOllama(ollamaInput.trim() || 'http://localhost:11434').then(setOllama) }}>Check</Button>
             </div>
           </div>
         </section>
-
         <section className="mt-8">
           <h2 className="text-[13.5px] font-semibold">Hosted AI server</h2>
           <div className="mt-3 rounded-card bg-surface p-4 shadow-card">
             <p className="text-[12.5px] text-faint">OpenAI-compatible endpoint (llama.cpp / Ollama / vLLM). Used as a local AI without downloading models to the phone.</p>
             <div className="mt-3 flex gap-2">
-              <input
-                value={serverInput}
-                onChange={(e) => setServerInput(e.target.value)}
-                placeholder="http://your-server:8080/v1"
-                className="h-9 min-w-0 flex-1 rounded-tile border border-line bg-surface-2 px-3 text-[13px] text-fg outline-none focus:border-line-strong"
-              />
+              <input value={serverInput} onChange={(e) => setServerInput(e.target.value)} placeholder="http://your-server:8080/v1" className="h-9 min-w-0 flex-1 rounded-tile border border-line bg-surface-2 px-3 text-[13px] text-fg outline-none focus:border-line-strong" />
               <Button onClick={() => { setServerUrl(serverInput.trim()); toast('Saved') }}>Save</Button>
             </div>
             <div className="mt-3 flex flex-wrap gap-2 text-[12px] text-faint">
@@ -144,10 +121,15 @@ export function Settings() {
               <span>Server: {health.data?.server ? 'online' : 'offline'}</span>
               <span>·</span>
               <span>OpenRouter: {health.data?.openrouter ? 'online' : 'offline'}</span>
+              {health.data?.openrouterKeys && (
+                <>
+                  <span>·</span>
+                  <span>Keys: {health.data.openrouterKeys.available}/{health.data.openrouterKeys.total} available</span>
+                </>
+              )}
             </div>
           </div>
         </section>
-
         <section className="mt-8">
           <h2 className="text-[13.5px] font-semibold">Model repository</h2>
           <div className="mt-3 rounded-card bg-surface p-4 shadow-card">
@@ -165,7 +147,6 @@ export function Settings() {
             </ul>
           </div>
         </section>
-
         <section className="mt-8">
           <h2 className="text-[13.5px] font-semibold">Data</h2>
           <div className="mt-3 flex items-center justify-between gap-4 rounded-card bg-surface p-4 shadow-card">
@@ -173,30 +154,11 @@ export function Settings() {
               <p className="text-[13.5px] font-medium">Delete all chats</p>
               <p className="text-[12.5px] text-faint">Removes every conversation and message.</p>
             </div>
-            <Button variant="danger" onClick={() => setConfirm(true)}>
-              Delete
-            </Button>
+            <Button variant="danger" onClick={() => setConfirm(true)}>Delete</Button>
           </div>
         </section>
       </div>
-      <ConfirmDialog
-        open={confirm}
-        onClose={() => setConfirm(false)}
-        title="Delete all chats?"
-        description="Every conversation is removed for good."
-        confirmLabel="Delete everything"
-        loading={clear.isPending}
-        onConfirm={() =>
-          clear.mutate(undefined, {
-            onSuccess: () => {
-              setConfirm(false)
-              toast('All chats deleted')
-              navigate('/')
-            },
-            onError: () => toast('Could not delete your chats', 'danger'),
-          })
-        }
-      />
+      <ConfirmDialog open={confirm} onClose={() => setConfirm(false)} title="Delete all chats?" description="Every conversation is removed for good." confirmLabel="Delete everything" loading={clear.isPending} onConfirm={() => clear.mutate(undefined, { onSuccess: () => { setConfirm(false); toast('All chats deleted'); navigate('/') }, onError: () => toast('Could not delete your chats', 'danger') })} />
     </div>
   )
 }
