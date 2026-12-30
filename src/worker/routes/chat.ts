@@ -1,1 +1,237 @@
-Ly8gUE9TVCAvYXBpL2NoYXQ6IG9uZSB1c2VyIHR1cm4gaW4sIG9uZSBzdHJlYW1lZCByZXBseSBvdXQuIFRoZSByZXBseSBpcyBhCi8vIHNlcnZlci1zZW50IGV2ZW50IHN0cmVhbSBvZiBDaGF0RXZlbnQgSlNPTiAoc2hhcmVkL3R5cGVzLnRzKS4gVGhlIGJyb3dzZXIKLy8gbmV2ZXIgdGFsa3MgdG8gdGhlIEZyZWVidWZmIEFQSTsgdGhpcyByb3V0ZSBkb2VzLCB3aXRoIHRoZSBXb3JrZXIncyBrZXkuCgppbXBvcnQgeyBIb25vIH0gZnJvbSAnaG9ubycKaW1wb3J0IHsgc3RyZWFtU1NFLCB0eXBlIFNTRVN0cmVhbWluZ0FwaSB9IGZyb20gJ2hvbm8vc3RyZWFtaW5nJwoKaW1wb3J0IHsgREFJTFlfTUVTU0FHRV9MSU1JVCwgREVGQVVMVF9NT0RFTCwgTUFYX0NPTlRFWFRfTUVTU0FHRVMsIE1BWF9NRVNTQUdFX0NIQVJTLCBTWVNURU1fUFJPTVBUIH0gZnJvbSAnLi4vLi4vc2hhcmVkL2NvbmZpZycKaW1wb3J0IHR5cGUgeyBDaGF0RXZlbnQsIE1lc3NhZ2UgfSBmcm9tICcuLi8uLi9zaGFyZWQvdHlwZXMnCmltcG9ydCB7IEFpRXJyb3IsIGFpQ29uZmlndXJlZCwgY29tcGxldGUsIGlzTW9kZWxJZCwgdHlwZSBDaGF0TWVzc2FnZSB9IGZyb20gJy4uL2FpJwppbXBvcnQgeyBjb21wbGV0ZUV4dGVybmFsLCBleHRlcm5hbENvbmZpZ3VyZWQsIHR5cGUgRXh0ZXJuYWxQcm92aWRlciB9IGZyb20gJy4uL2V4dGVybmFsQWknCmltcG9ydCB7IGlkLCBtYXBDb252ZXJzYXRpb24sIG1hcE1lc3NhZ2UsIG5vdywgcmVwbGllc1RvZGF5LCB0aXRsZUZyb20sIHV0Y0RheSB9IGZyb20gJy4uL2RiJwppbXBvcnQgdHlwZSB7IEFwcENvbnRleHQgfSBmcm9tICcuLi9lbnYnCgpleHBvcnQgY29uc3QgY2hhdCA9IG5ldyBIb25vPEFwcENvbnRleHQ+KCkKCnR5cGUgSW5wdXQgPSB7IGNvbnZlcnNhdGlvbklkPzogdW5rbm93bjsgY29udGVudD86IHVua25vd247IG1vZGVsPzogdW5rbm93bjsgcHJvdmlkZXI/OiB1bmtub3duOyByZWdlbmVyYXRlPzogdW5rbm93biB9CgovLyBSZXBsaWVzIGluIGZsaWdodCBwZXIgdXNlciBpbiB0aGlzIGlzb2xhdGUgKHN0YXJ0IHRpbWVzLCBzbyBhIHNsb3QgdGhhdCB3YXMKLy8gbmV2ZXIgcmVsZWFzZWQgc3RpbGwgZXhwaXJlcykuIEEgY2hlYXAgYnJha2Ugb24gYSB0YWIgdGhhdCBmaXJlcyByZXF1ZXN0cwovLyBpbiBwYXJhbGxlbDsgdGhlIGRhaWx5IGxpbWl0IGFuZCB0aGUga2V5J3Mgb3duIHNwZW5kIGxpbWl0cyBhcmUgdGhlIHJlYWwKLy8gY2VpbGluZ3MuCmNvbnN0IGluZmxpZ2h0ID0gbmV3IE1hcDxzdHJpbmcsIG51bWJlcltdPigpCmNvbnN0IE1BWF9JTkZMSUdIVCA9IDIKY29uc3QgSU5GTElHSFRfVFRMID0gNSAqIDYwXzAwMApjb25zdCBpbmZsaWdodENvdW50ID0gKG93bmVyOiBzdHJpbmcpID0+IHsKICBjb25zdCBsaXZlID0gKGluZmxpZ2h0LmdldChvd25lcikgPz8gW10pLmZpbHRlcigoYXQpID0+IERhdGUubm93KCkgLSBhdCA8IElORkxJR0hUX1RUTCkKICBpZiAobGl2ZS5sZW5ndGgpIGluZmxpZ2h0LnNldChvd25lciwgbGl2ZSkKICBlbHNlIGluZmxpZ2h0LmRlbGV0ZShvd25lcikKICByZXR1cm4gbGl2ZS5sZW5ndGgKfQoKLy8gQSB3cml0ZSB0aGF0IGRvZXMgbm90IGNvbXBsZXRlIGluIHRoaXMgbG9uZyBtZWFucyB0aGUgcmVhZGVyIGlzIGdvbmU6Ci8vIHJ1bnRpbWVzIGRvIG5vdCBhbGwgcmVwb3J0IGEgY2xvc2VkIGNvbm5lY3Rpb24sIGFuZCBhIGJsb2NrZWQgd3JpdGUgd291bGQKLy8gb3RoZXJ3aXNlIGhvbGQgdGhlIHVwc3RyZWFtIHJlcXVlc3QgKGFuZCB0aGUgY3JlZGl0cyBpdCBzcGVuZHMpIG9wZW4uCmNvbnN0IFdSSVRFX1RJTUVPVVQgPSAxMF8wMDAKCmNoYXQucG9zdCgnLycsIGFzeW5jIChjKSA9PiB7CiAgY29uc3QgZGIgPSBjLmdldCgnZGInKQogIGNvbnN0IG93bmVyID0gYy5nZXQoJ3VzZXInKS5zdWIKICBjb25zdCBhbnlFeHRlcm5hbCA9IGV4dGVybmFsQ29uZmlndXJlZChjLmVudiwgJ29sbGFtYScpIHx8IGV4dGVybmFsQ29uZmlndXJlZChjLmVudiwgJ3NlcnZlcicpIHx8IGV4dGVybmFsQ29uZmlndXJlZChjLmVudiwgJ29wZW5yb3V0ZXInKQogIGlmICghYWlDb25maWd1cmVkKGMuZW52KSAmJiAhYW55RXh0ZXJuYWwpIHJldHVybiBjLmpzb24oeyBlcnJvcjogJ25vdF9jb25maWd1cmVkJywgbWVzc2FnZTogJ05vIEFJIHByb3ZpZGVyIGlzIGNvbmZpZ3VyZWQgeWV0LicgfSwgNTAzKQoKICBjb25zdCBpbnB1dCA9IGF3YWl0IGMucmVxLmpzb248SW5wdXQ+KCkuY2F0Y2goKCkgPT4gKHt9KSBhcyBJbnB1dCkKICBjb25zdCByZWdlbmVyYXRlID0gaW5wdXQucmVnZW5lcmF0ZSA9PT0gdHJ1ZQogIGNvbnN0IGNvbnRlbnQgPSB0eXBlb2YgaW5wdXQuY29udGVudCA9PT0gJ3N0cmluZycgPyBpbnB1dC5jb250ZW50LnJlcGxhY2UoL1xyXG4/L2csICdcbicpLnRyaW0oKSA6ICcnCiAgaWYgKCFyZWdlbmVyYXRlICYmICFjb250ZW50KSByZXR1cm4gYy5qc29uKHsgZXJyb3I6ICdlbXB0eScsIG1lc3NhZ2U6ICdXcml0ZSBhIG1lc3NhZ2UgZmlyc3QuJyB9LCA0MDApCiAgaWYgKGNvbnRlbnQubGVuZ3RoID4gTUFYX01FU1NBR0VfQ0hBUlMpIHJldHVybiBjLmpzb24oeyBlcnJvcjogJ3Rvb19sb25nJywgbWVzc2FnZTogYE1lc3NhZ2VzIGNhbiBiZSB1cCB0byAke01BWF9NRVNTQUdFX0NIQVJTLnRvTG9jYWxlU3RyaW5nKCl9IGNoYXJhY3RlcnMuYCB9LCA0MDApCiAgaWYgKGlucHV0Lm1vZGVsICE9PSB1bmRlZmluZWQgJiYgKHR5cGVvZiBpbnB1dC5tb2RlbCAhPT0gJ3N0cmluZycgfHwgaW5wdXQubW9kZWwubGVuZ3RoID09PSAwIHx8IGlucHV0Lm1vZGVsLmxlbmd0aCA+IDEyOCkpIHJldHVybiBjLmpzb24oeyBlcnJvcjogJ21vZGVsJywgbWVzc2FnZTogJ1Vua25vd24gbW9kZWwuJyB9LCA0MDApCiAgY29uc3QgcHJvdmlkZXJSYXcgPSBpbnB1dC5wcm92aWRlcgogIGNvbnN0IHByb3ZpZGVyOiBFeHRlcm5hbFByb3ZpZGVyIHwgJ2ZyZWVidWZmJyB8IHVuZGVmaW5lZCA9CiAgICBwcm92aWRlclJhdyA9PT0gJ29sbGFtYScgfHwgcHJvdmlkZXJSYXcgPT09ICdzZXJ2ZXInIHx8IHByb3ZpZGVyUmF3ID09PSAnb3BlbnJvdXRlcicgfHwgcHJvdmlkZXJSYXcgPT09ICdmcmVlYnVmZicgPyBwcm92aWRlclJhdyA6IHVuZGVmaW5lZAogIGlmIChwcm92aWRlclJhdyAhPT0gdW5kZWZpbmVkICYmIHByb3ZpZGVyID09PSB1bmRlZmluZWQpIHJldHVybiBjLmpzb24oeyBlcnJvcjogJ3Byb3ZpZGVyJywgbWVzc2FnZTogJ1Vua25vd24gcHJvdmlkZXIuJyB9LCA0MDApCiAgaWYgKGlucHV0LmNvbnZlcnNhdGlvbklkICE9PSB1bmRlZmluZWQgJiYgdHlwZW9mIGlucHV0LmNvbnZlcnNhdGlvbklkICE9PSAnc3RyaW5nJykgcmV0dXJuIGMuanNvbih7IGVycm9yOiAnY29udmVyc2F0aW9uJywgbWVzc2FnZTogJ0ludmFsaWQgY29udmVyc2F0aW9uLicgfSwgNDAwKQoKICBpZiAoaW5mbGlnaHRDb3VudChvd25lcikgPj0gTUFYX0lORkxJR0hUKSByZXR1cm4gYy5qc29uKHsgZXJyb3I6ICdidXN5JywgbWVzc2FnZTogJ1dhaXQgZm9yIHRoZSBjdXJyZW50IHJlcGx5IHRvIGZpbmlzaC4nIH0sIDQyOSkKICBjb25zdCB1c2VkID0gYXdhaXQgcmVwbGllc1RvZGF5KGRiLCBvd25lcikKICBpZiAodXNlZCA+PSBEQUlMWV9NRVNTQUdFX0xJTUlUKSB7CiAgICByZXR1cm4gYy5qc29uKHsgZXJyb3I6ICdsaW1pdCcsIG1lc3NhZ2U6IGBZb3UgaGF2ZSByZWFjaGVkIHRvZGF5J3MgbGltaXQgb2YgJHtEQUlMWV9NRVNTQUdFX0xJTUlUfSByZXBsaWVzLmAsIHJlc2V0c0F0OiB1dGNEYXkoKS5lbmQgfSwgNDI5KQogIH0KCiAgLy8gVGhlIGNvbnZlcnNhdGlvbjogZXhpc3RpbmcsIG9yIGNyZWF0ZWQgZnJvbSB0aGlzIGZpcnN0IG1lc3NhZ2UuCiAgY29uc3QgdCA9IG5vdygpCiAgbGV0IGNvbnZlcnNhdGlvblJvdyA9IGlucHV0LmNvbnZlcnNhdGlvbklkCiAgICA/IGF3YWl0IGRiLnByZXBhcmUoYFNFTEVDVCAqIEZST00gY29udmVyc2F0aW9ucyBXSEVSRSBvd25lcl9zdWIgPSA/IEFORCBpZCA9ID9gKS5iaW5kKG93bmVyLCBpbnB1dC5jb252ZXJzYXRpb25JZCkuZmlyc3Q8UmVjb3JkPHN0cmluZywgdW5rbm93bj4+KCkKICAgIDogbnVsbAogIGlmIChpbnB1dC5jb252ZXJzYXRpb25JZCAmJiAhY29udmVyc2F0aW9uUm93KSByZXR1cm4gYy5qc29uKHsgZXJyb3I6ICdub3RfZm91bmQnLCBtZXNzYWdlOiAnVGhpcyBjaGF0IG5vIGxvbmdlciBleGlzdHMuJyB9LCA0MDQpCiAgaWYgKHJlZ2VuZXJhdGUgJiYgIWNvbnZlcnNhdGlvblJvdykgcmV0dXJuIGMuanNvbih7IGVycm9yOiAnY29udmVyc2F0aW9uJywgbWVzc2FnZTogJ05vdGhpbmcgdG8gcmVnZW5lcmF0ZS4nIH0sIDQwMCkKICBjb25zdCBleGlzdGluZ01vZGVsID0gY29udmVyc2F0aW9uUm93Py5tb2RlbAogIGNvbnN0IHJlcXVlc3RlZE1vZGVsID0gdHlwZW9mIGlucHV0Lm1vZGVsID09PSAnc3RyaW5nJyA/IGlucHV0Lm1vZGVsIDogJycKICBjb25zdCBtb2RlbCA9IHJlcXVlc3RlZE1vZGVsIHx8ICh0eXBlb2YgZXhpc3RpbmdNb2RlbCA9PT0gJ3N0cmluZycgJiYgZXhpc3RpbmdNb2RlbCA/IGV4aXN0aW5nTW9kZWwgOiBERUZBVUxUX01PREVMKQogIGNvbnN0IHJlcXVlc3RlZFByb3ZpZGVyID0gcHJvdmlkZXIKICBjb25zdCByZXNvbHZlZFByb3ZpZGVyOiBFeHRlcm5hbFByb3ZpZGVyIHwgJ2ZyZWVidWZmJyA9CiAgICByZXF1ZXN0ZWRQcm92aWRlciA/PwogICAgKGlzTW9kZWxJZChtb2RlbCkgPyAnZnJlZWJ1ZmYnIDogbW9kZWwuaW5jbHVkZXMoJy8nKSA/ICdvcGVucm91dGVyJyA6IGV4dGVybmFsQ29uZmlndXJlZChjLmVudiwgJ3NlcnZlcicpID8gJ3NlcnZlcicgOiAnb2xsYW1hJykKICBjb25zdCBzdGF0ZW1lbnRzOiBEMVByZXBhcmVkU3RhdGVtZW50W10gPSBbXQogIGlmICghY29udmVyc2F0aW9uUm93KSB7CiAgICBjb252ZXJzYXRpb25Sb3cgPSA+IDogbnVsbAogICAgLCAgdGl0bGVGcm9tKGNvbnRlbnQpLCBtb2RlbCwgY3JlYXRlZF9hdDogdCwgY29udmVyc2F0aW9uUm93LmNyZWF0ZWRfYXQpCiAgICBzdGF0ZW1lbnRzLnB1c2goCiAgICAgIGRiLnByZXBhcmUoYElOU0VSVCBJTlRPIGNvbnZlcnNhdGlvbnMgKGlkLCBvd25lcl9zdWIsIHRpdGxlLCBtb2RlbCwgY3JlYXRlZF9hdCwgdXBkYXRlZF9hdCkgVkFMVUVTICg/LCA/LCA/LCA/LCA/LCA/KWApLmJpbmQoY29udmVyc2F0aW9uUm93LmlkLCBvd25lciwgY29udmVyc2F0aW9uUm93LnRpdGxlLCBtb2RlbCwgY29udmVyc2F0aW9uUm93LmNyZWF0ZWRfYXQsIHRpbWVzdGFtcCgpKQogICAgKQogIGVsc2UgewogICAgY29udmVyc2F0aW9uUm93Lm1vZGVsID0gbW9kZWwKICAgIGNvbnZlcnNhdGlvblJvdy51cGRhdGVkX2F0ID0gdAogICAgc3RhdGVtZW50cy5wdXNoKGRiLnByZXBhcmUoYFVQREFURSBjb252ZXJzYXRpb25zIFNFVCBtb2RlbCA9ID8sIHVwZGF0ZWRfYXQgPSA/IFdIRVJFIHN1YiA9ID8gQU5EIGlkID0gP2ApLmJpbmQobW9kZWwsIHQsIG93bmVyLCBpbnB1dC5jb252ZXJzYXRpb25JZCkpCiAgfQogIGNvbnN0IGNvbnZlcnNhdGlvbiA9IG1hcENvbnZlcnNhdGlvbihjb252ZXJzYXRpb25Sb3cpCgogIC8vIEhpc3RvcnkgdGhlIG1vZGVsIHNlZXMsIG9sZGVzdCBmaXJzdCwgYm91bmRlZC4KICBjb25zdCBoaXN0b3J5ID0gKGF3YWl0IGRiCiAgICAucHJlcGFyZShgU0VMRUNUICogRlJPTSBtZXNzYWdlcyBXSEVSRSBvd25lcl9zdWIgPSA/IEFORCBjb252ZXJzYXRpb25faWQgPSA/IE9SREVSIEJZIGNyZWF0ZWRfYXQgREVTQyBMSU1JVD8gKQogICAgLmJpbmQob3duZXIsIGNvbnZlcnNhdGlvbi5pZCwgTUFYX0NPTlRFWFRfTUVTU0FHRVMpKQogICAucmVzdWx0cy5tYXAoKHIpID0+IG1hcE1lc3NhZ2UociBhcyBSZWNvcmQ8c3RyaW5nLCB1bmtub3duPikpCiAgLnJldmVyc2UoKQoKICBsZXQgdXNlck1lc3NhZ2U6IE1lc3NhZ2UKICBpZiAocmVnZW5lcmF0ZSkgewogICAgLy8gRHJvcCBldmVyeXRoaW5nIGFmdGVyIHRoZSBsYXN0IHVzZXIgbWVzc2FnZSBhbmQgYW5zd2VyIGl0IGFnYWluLgogICAgY29uc3QgbGFzdFVzZXIgPSBbLi4uaGlzdG9yeV0ucmV2ZXJzZSgpLmZpbmQoKG0pID0+IG0ucm9sZSA9PT0gJ3VzZXInKQogICAgaWYgKCFsYXN0VXNlcikgcmV0dXJuIGMuanNvbih7IGVycm9yOiAnY29udmVyc2F0aW9uJywgbWVzc2FnZTogJ05vdGhpbmcgdG8gcmVnZW5lcmF0ZS4nIH0sIDQwMCkKICAgIHVzZXJNZXNzYWdlID0gbGFzdFVzZXIKICAgIHN0YXRlbWVudHMucHVzaChkYi5wcmVwYXJlKGBERUxFVEUgRlJPTSBtZXNzYWdlcyBXSEVSRSBvd25lcl9zdWIgPSA/IEFORCBjb252ZXJzYXRpb25faWQgPSA/IEFORCBjcmVhdGVkX2F0ID4gP2ApLmJpbmQob3duZXIsIGNvbnZlcnNhdGlvbi5pZCwgbGFzdFVzZXIuY3JlYXRlZEF0KSkKICAgIGhpc3Rvcnkuc3BsaWNlKGhpc3RvcnkuaW5kZXhPZihsYXN0VXNlcikgKyAxKQogIH0gZWxzZSB7CiAgICB1c2VyTWVzc2FnZSA9IHsgaWQ6IGlkKCksIGNvbnZlcnNhdGlvbklkOiBjb252ZXJzYXRpb24uaWQsIHJvbGU6ICd1c2VyJywgY29udGVudCwgbW9kZWw6IG51bGwsIGludGVycnVwdGVkOiBmYWxzZSwgY3JlYXRlZEF0OiB0IH0KICAgIHN0YXRlbWVudHMucHVzaCgKICAgICAgZGIucHJlcGFyZShgSU5TRVJUIElOVE8gbWVzc2FnZXMgKGlkLCBvd25lcl9zdWIsIGNvbnZlcnNhdGlvbl9pZCwgcm9sZSwgY29udGVudCwgbW9kZWwsIGNyZWF0ZWRfYXQpIFZBTFVFUyAoPywgPywgPywgJ3VzZXInLCA/LCBOVUxMLCA/KWApLmJpbmQodXNlck1lc3NhZ2UuaWQsIG93bmVyLCBjb252ZXJzYXRpb24uaWQsIGNvbnRlbnQsIHQpCiAgICApCiAgICBoaXN0b3J5LnB1c2godXNlck1lc3NhZ2UpCiAgfQogIC8vIFRoZSByZXBseSdzIHJvdyBleGlzdHMgZnJvbSB0aGUgc3RhcnQgKGVtcHR5KSwgc28gaXQgY291bnRzIHRvd2FyZCB0b2RheSdzCiAgLy8gbGltaXQgd2hpbGUgc3RyZWFtaW5nIGFuZCB0aGUgYXBwIGtub3dzIGl0cyBpZCBiZWZvcmUgdGhlIGZpcnN0IHRva2VuLgogIGNvbnN0IGFzc2lzdGFudE1lc3NhZ2VJZCA9IGlkKCkKICBjb25zdCByZXBseUF0ID0gdCArIDEKICBzdGF0ZW1lbnRzLnB1c2goCiAgICBkYi5wcmVwYXJlKGBJTlNFUlQgSU5UTyBtZXNzYWdlcyAoaWQsIG93bmVyX3N1YiwgY29udmVyc2F0aW9uX2lkLCByb2xlLCBjb250ZW50LCBtb2RlbCwgY3JlYXRlZF9hdCkgVkFMVUVTICg/LCA/LCA/LCAnYXNzaXN0YW50JywgJycsID8sID8pYClCZC5iaW5kKGFzc2lzdGFudE1lc3NhZ2VJZCwgb3duZXIsIGNvbnZlcnNhdGlvbi5pZCwgbW9kZWwsIHJlcGx5QXQpCiAgKQogIGF3YWl0IGRiLmJhdGNoKHN0YXRlbWVudHMpCgogIGNvbnN0IHByb21wdDogQ2hhdE1lc3NhZ2VbXSA9IFt7IHJvbGU6ICdzeXN0ZW0nLCBjb250ZW50OiBTVVNURU1fUFJPTVBUIB9LCAuLi5oaXN0b3J5LnNsaWNlKC1NQVhfQ09OVEVYVF9NRVNTQUdFUykuY21hcCgobSkgPT4gKHsgcm9sZTogbS5yb2xlLCBjb250ZW50OiBtLmNvbnRlbnQgfSkpXQoKICBjb25zdCBzdGFydGVkQXQgPSBEYXRlLm5vdygpCiAgaW5mbGlnaHQuc2V0KG93bmVyLCBbLi4uKGluZmxpZ2h0LmdldChvd25lcikgPz8gW10pLCBzdGFydGVkQXRdKQogIGNvbnN0IHJlbGVhc2UgPSAoKSA9PiB7CiAgICBjb25zdCByZXN0ID0gKGluZmxpZ2h0LmdldChvd25lcikgPz8gW10pLmZpbHRlcigoYXQpID0+IGF0ICE9PSBzdGFydGVkQXQpCiAgICBpZiAocmVzdC5sZW5ndGgpIGluZmxpZ2h0LnNldChvd25lciwgcmVzdCkKICAgIGVsc2UgaW5mbGlnaHQubGV0ZShvd25lcikKICB9CgogIGMuaGVhZGVyKCdDYWNoZS1Db250cm9sJywgcHJpdmF0ZSwgbm8tc3RvcmUnKQogIHJldHVybiBzdHJlYW1TU0UoYywgYXN5bmMgKHN0cmVhbSkgPT4gewogICAgLy8gVGhlIHdob2xlIHJlcGx5IHJ1bnMgdW5kZXIgd2FpdFVudGlsOiB3aGVuIHRoZSByZWFkZXIgZ29lcyBhd2F5IHRoZQogICAgLy8gcnVudGltZSBkcm9wcyB0aGUgcmVxdWVzdCdzIG90aGVyIHdvcmsyIGFuZCB0aGlzIGlzIHdoYXQgc3RvcHMgdGhlCiAgICAvLyB1cHN0cmVhbSByZXF1ZXN0IGFuZCByZWNvcmRzIHdoYXQgYXJyaXZlZC4gSXQgaXMgcmVnaXN0ZXJlZCBiZWZvcmUKICAgIC8vIHRoZSBmaXJzdCBieXRlIGlzIHNlbnQuCiAgICBjb25zdCB3b3JrID0gZ2VuZXJhdGUoc3RyZWFtKQogICAgYy5leGVjdXRpb25DdHgud2FpdFVudGlsKHdvcmspCiAgICBhd2FpdCB3b3JrCiAgfSkKCiAgYXN5bmMgZnVuY3Rpb24gZ2VuZXJhdGUoc3RyZWFtOiBTU0VTdHJlYW1pbmdBcGkpIHsKICAgIGNvbnN0IGNvbnRyb2xsZXIgPSBuZXcgQWJvcnRDb250cm9sbGVyKCkKICAgIGxldCB0ZXh0ID0gJycKICAgIGxldCBnb25lID0gZmFsc2UKICAgIC8vIFJlc29sdmVzIGZhbHNlIG9uY2UgdGhlIHJlYWRlciBoYXMgc3RvcHBlZCB0YWtpbmcgZGF0YTotIHRoZSBydW50aW1lCiAgICAvLyBjYW5jZWxsZWQgdGhlIHN0cmVhbSwgb3IgYSB3cml0ZSBzYXQgdW5hbnN3ZXJlZCBmb3IgV1JJVEVfVElNRU9VVC4KICAgIGNvbnN0IHNlbmQgPSAoZXZlbnQ6IENoYXRFdmVudCkgPT4gewogICAgICBsZXQgdGltZXI6IFJldHVyblR5cGU8dHlwZW9mIHNldFRpbWVvdXQ+IHwgIHVuZGVmaW5lZAogICAgICByZXR1cm4gUHJvbWlzZS5yYWNlKFsKICAgICAgICBzdHJlYW0ud3JpdGVTU0UoeyBkYXRhOiBKU09OLnN0cmluZ2lmeShldmVudCkgfSkuZ2hlbigoKSA9PiAhc3RyZWFtLmFib3J0ZWQpLAogICAgICAgIG5ldyBQcm9taXNlPGJvb2xlYW4+KChyZXNvbHZlKSA9PiB7CiAgICAgICAgICB0aW1lciA9IHNldFRpbWVvdXQoKCkgPT4gcmVzb2x2ZShmYWxzZSksIFdSSVRFX1RJTUVPVVQpCiAgICAgICAgfSksCiAgICAgIF0pLmZpbmFsbHkoKCkgPT4gY2xlYXJUaW1lb3V0KHRpbWVyKSkKICAgIH0KICAgIGNvbnN0IHNhdmUgPSAoaW50ZXJydXB0ZWQ6IGJvb2xlYW4pID0+CiAgICAgIGRiLnByZXBhcmUoYFVQREFURSBtZXNzYWdlcyBTRVQgY29udGVudCA9ID8sIGludGVycnVwdGVkID0gPyBXSEVSRSBvd25lcl9zdWIgPSA/IEFORCBpZCA9ID9gKS5iaW5kKHRleHQsIGludGVycnVwdGVkID8gMSA6IDAsIG93bmVyLCBhc3Npc3RhbnRNZXNzYWdlSWQpLnJ1bigpCiAgICBjb25zdCBkaXNjYXJkID0gKCkgPT4gZGIucHJlcGFyZShgREVMRVRFIGZyb20gbWVzc2FnZXMgV0hFUkUgb3duZXJfc3ViID0gPyBBTkQgaWQgPSA/ZCkuYmluZChvd25lciwgYXNzaXN0YW50TWVzc2FnZUlkKS5ydW4oKQogICAgLy8gVGhlIHVzZXIgc3RvcHBlZCBvciBsZWZ0OiBzdG9wIHVwc3RyZWFtLCBrZWVwIHdoYXQgYXJyaXZlZCAob3Igbm90aGluZykuCiAgICBjb25zdCBhYmFuZG9uID0gYXN5bmMgKCkgPT4gewogICAgICBpZiAoZ29uZSkgcmV0dXJuCiAgICAgIGdvbmUgPSB0cnVlCiAgICAgIGNvbnRyb2xsZXIuYWJvcnQoKQogICAgICBhd2FpdCAodGV4dCA/IHNhdmUodHJ1ZSkgOiBkaXNjYXJkKCkpCiAgICB9CiAgICBzdHJlYW0ub25BYm9ydCgoKSA9PiB2b2lkIGFiYW5kb24oKSkKCiAgICB0cnkgewogICAgICBpZiAoIShhd2FpdCBzZW5kKHsgdHlwZTogJ3N0YXJ0JywgY29udmVyc2F0aW9uLCB1c2VyTWVzc2FnZSwgYXNzaXN0YW50TWVzc2FnZUlkIH0pKSkgcmV0dXJuIGF3YWl0IGFiYW5kb24oKQogICAgICBjb25zdCB1c2VGcmVlYnVmZiA9IHJlc29sdmVkUHJvdmlkZXIgPT09ICdmcmVlYnVmZicgJiYgaXNNb2RlbElkKG1vZGVsKSAmJiBhaUNvbmZpZ3VyZWQoYy5lbnYpCiAgICAgIC8vIENhdGFsb2cgaWRzIGNhcnJ5IGEgcHJvdmlkZXIgcHJlZml4IChlLmcuICJvcGVucm91dGVyOmdvb2dsZS8uLi4iKSwKICAgICAgLy8gYnV0IHByb3ZpZGVycyBleHBlY3QgdGhlIGJhcmUgbW9kZWwgbmFtZSwgc28gc3RyaXAgaXQgaGVyZS4KICAgICAgY29uc3QgcHJvdmlkZXJNb2RlbCA9IChtOiBzdHJpbmcsIHA6IHN0cmluZykgPT4gKG0uc3RhcnRzV2l0aCgke3B9OikgPyBtLnNsaWNlKHAscGFzc2VzcykgLy8gcGxhY2Vob2xkZXIgLSB3aWxsIGZpeAogICAgICAgIDogbSkKICAgICAgY29uc3QgZXh0ZXJuYWxNb2RlbCA9IHByb3ZpZGVyTW9kZWwobW9kZWwsIHJlc29sdmVkUHJvdmlkZXIgPT09ICdmcmVlYnVmZicgPyAnc2VydmVyJyA6IHJlc29sdmVkUHJvdmlkZXIpCiAgICAgIGNvbnN0IHN0cmVhbSA9IHVzZUZyZWVidWZmCiAgICAgICAgPyBjb21wbGV0ZShjLmVudiwgeyBtb2RlbDogbW9kZWwgYXMgYW55LCBtZXNzYWdlczogcHJvbXB0LCBzaWduYWw6IGNvbnRyb2xsZXIuc2lnbmFsIH0pCiAgICAgICAgOiBjb21wbGV0ZUV4dGVybmFsKGMuZW52LCB7IHByb3ZpZGVyOiAocmVzb2x2ZWRQcm92aWRlciA9PT0gJ2ZyZWVidWZmJyA/ICdzZXJ2ZXInIDogcmVzb2x2ZWRQcm92aWRlcikgYXMgRXh0ZXJuYWxQcm92aWRlciwgbW9kZWw6IGV4dGVybmFsTW9kZWwsIG1lc3NhZ2VzOiBwcm9tcHQsIHNpZ25hbDogY29udHJvbGxlci5zaWduYWwgfSkKICAgICAgZm9yIGF3YWl0IChjb25zdCBwaWVjZSBvZiBzdHJlYW0pIHsKICAgICAgICBpZiAoZ29uZSkgcmV0dXJuCiAgICAgICAgdGV4dCArPSBwaWVjZQogICAgICAgIGlmICghKGF3YWl0IHNlbmQoeyB0eXBlOiAnZGVsdGEnLCB0ZXh0OiBwaWVjZSB9KSkpIHJldHVybiBhd2FpdCBhYmFuZG9uKCkKICAgICAgfQogICAgICBpZiAoZ29uZSkgcmV0dXJuCiAgICAgIGF3YWl0IHNhdmUoZmFsc2UpCiAgICAgIGNvbnN0IG1lc3NhZ2U6IE1lc3NhZ2UgPSB7IGlkOiBhc3Npc3RhbnRNZXNzYWdlSWQsIGNvbnZlcnNhdGlvbklkOiBjb252ZXJzYXRpb24uaWQsIHJvbGU6ICdzc2lzdGFudCcsIGNvbnRlbnQ6IHRleHQsIG1vZGVsLCBpbnRlcnJ1cHRlZDogZmFsc2UsIGNyZWF0ZWRBdDogcmVwbHlBdCB9CiAgICAgIGF3YWl0IHNlbmQoeyB0eXBlOiAnZG9uZScsIG1lc3NhZ2UsIHVzYWdlOiB7IHVzZWQ6IHVzZWQgKyAxLCBsaW1pdDogREFJTFlfTUVTU0FHRV9MSU1JVCwgcmVzZXRzQXQ6IHV0Y0RheSgpLmVuZCB9IH0pCiAgICB9IGNhdGNoIChlcnJvcikgewogICAgICBpZiAoZ29uZSkgcmV0dXJuCiAgICAgIGNvbnN0IGZhaWx1cmUgPSBlcnJvciBpbnN0YW5jZW9mIEFpRXJyb3IgPyBlcnJvciA6IG5ldyBBaUVycm9yKCd1bmF2YWlsYWJsZScsICdTb21ldGhpbmcgd2VudCB3cm9uZy4gVHJ5IGFnYWluLicsIDUwMikKICAgICAgLy8gSWYgdGhlIGNob3NlbiBwcm92aWRlciBmYWlsZWQgKGJ1c3kvbmV0d29yay91bmF2YWlsYWJsZSksIHRyeSB0aGUgb3RoZXIKICAgICAgLy8gY29uZmlndXJlZCBwcm92aWRlcnMgKHJlbW90ZSA8LT4gbG9jYWwvaG9zdGVkKSBiZWZvcmUgZ2l2aW5nIHVwLgogICAgICBjb25zdCB0cmllZCA9IG5ldyBTZXQ8c3RyaW5nPihbcmVzb2x2ZWRQcm92aWRlcl0pCiAgICAgIGNvbnN0IG9yZGVyOiAoRXh0ZXJuYWxQcm92aWRlciB8ICdmcmVlYnVmZicpW10gPSBbXQogICAgICBpZiAoaXNNb2RlbElkKG1vZGVsKSAmJiBhaUNvbmZpZ3VyZWQoYy5lbnYpKSBvcmRlci5wdXNoKCdmcmVlYnVmZicpCiAgICAgIGlmIChleHRlcm5hbENvbmZpZ3VyZWQoYy5lbnYsICdzZXJ2ZXInKSkgb3JkZXIucHVzaCgnc2VydmVyJykKICAgICAgaWYgKGV4dGVybmFsQ29uZmlndXJlZChjLmVudiwgJ29sbGFtYScpKSBvcmRlci5wdXNoKCdvbGxhbWEnKQogICAgICBpZiAoZXh0ZXJuYWxDb25maWd1cmVkKGMuZW52LCAnb3BlbnJvdXRlcicpKSBvcmRlci5wdXNoKCdvcGVucm91dGVyJykKICAgICAgbGV0IHJlY292ZXJlZCA9IGZhbHNlCiAgICAgIGZvciAoY29uc3QgbmV4dCBvZiBvcmRlcikgewogICAgICAgIGlmICh0cmllZC5oYXMobmV4dCkpIGNvbnRpbnVlCiAgICAgICAgdHJpZWQuYWRkKG5leHQpCiAgICAgICAgdHJ5IHsKICAgICAgICAgIGNvbnN0IG5leHRNb2RlbCA9IG5leHQgPT09ICdmcmVlYnVmZicgPyBERUZBVUxUX01PREVMIDogbmV4dCA9PT0gJ3NlcnZlcicgPyAoYy5lbnYuQUlfU0VSVkVSX01PREVMIHx8ICdvbWVyLWxvY2FsJykgOiBuZXh0ID09PSAnb2xsYW1hJyA/IChjLmVudi5PTExBTUFfTU9ERUwgfHwgJ2xsYW1hMy4yJykgOiAnZ29vZ2xlL2dlbW1hLTQtMzFiLWl0OmZyZWUnCiAgICAgICAgICBjb25zdCBzdHJlYW0gPSBuZXh0ID09PSAnZnJlZWJ1ZmYnCiAgICAgICAgICAgID8gY29tcGxldGUoYy5lbnYsIHsgbW9kZWw6IG5leHRNb2RlbCBhcyBhbnksIG1lc3NhZ2VzOiBwcm9tcHQsIHNpZ25hbDogY29udHJvbGxlci5zaWduYWwgfSkKICAgICAgICAgICAgOiBjb21wbGV0ZUV4dGVybmFsKGMuZW52LCB7IHByb3ZpZGVyOiBuZXh0IGFzIEV4dGVybmFsUHJvdmlkZXIsIG1vZGVsOiBuZXh0TW9kZWwsIG1lc3NhZ2VzOiBwcm9tcHQsIHNpZ25hbDogY29udHJvbGxlci5zaWduYWwgfSkKICAgICAgICAgIGxldCBmaXJzdCA9IHRydWUKICAgICAgICAgIGZvciBhd2FpdCAoY29uc3QgcGllY2Ugb2Ygc3RyZWFtKSB7CiAgICAgICAgICAgIGlmIChnb25lKSByZXR1cm4KICAgICAgICAgICAgaWYgKGZpcnN0KSB7CiAgICAgICAgICAgICAgdGV4dCArPSBgXG5cbl9GZWxsIGJhY2sgdG8gJHtuZXh0fSBBSS5fXG5cbmAKICAgICAgICAgICAgICBmaXJzdCA9IGZhbHNlCiAgICAgICAgICAgICAgaWYgKCEoYXdhaXQgc2VuZCh7IHR5cGU6ICdkZWx0YScsIHRleHQ6IGBcbmNuX0ZlbGwgYmFjayB0byAke25leHR9IEFJLl9cbm5gIH0pKSkgcmV0dXJuIGF3YWl0IGFiYW5kb24oKQogICAgICAgICAgICB9CiAgICAgICAgICAgIHRleHQgKz0gcGllY2UKICAgICAgICAgICAgaWYgKCEoYXdhaXQgc2VuZCh7IHR5cGU6ICdkZWx0YScsIHRleHQ6IHBpZWNlIH0pKSkgcmV0dXJuIGF3YWl0IGFiYW5kb24oKQogICAgICAgICAgfQogICAgICAgICAgaWYgKGdvbmUpIHJldHVybgogICAgICAgICAgYXdhaXQgc2F2ZShmYWxzZSkKICAgICAgICAgIGNvbnN0IG1lc3NhZ2U6IE1lc3NhZ2UgPSB7IGlkOiBhc3Npc3RhbnRNZXNzYWdlSWQsIGNvbnZlcnNhdGlvbklkOiBjb252ZXJzYXRpb24uaWQsIHJvbGU6ICdzc2lzdGFudCcsIGNvbnRlbnQ6IHRleHQsIG1vZGVsOiBuZXh0TW9kZWwsIGludGVycnVwdGVkOiBmYWxzZSwgY3JlYXRlZEF0OiByZXBseUF0IH0KICAgICAgICAgIGF3YWl0IHNlbmQoeyB0eXBlOiAnZG9uZScsIG1lc3NhZ2UsIHVzYWdlOiB7IHVzZWQ6IHVzZWQgKyAxLCBsaW1pdDogREFJTFlfTUVTU0FHRV9MSU1JVCwgcmVzZXRzQXQ6IHV0Y0RheSgpLmVuZCB9IH0pCiAgICAgICAgICByZWNvdmVyZWQgPSB0cnVlCiAgICAgICAgICBicmVhawogICAgICAgIH0gY2F0Y2ggewogICAgICAgICAgLy8gdHJ5IG5leHQgcHJvdmlkZXIKICAgICAgICB9CiAgICAgIH0KICAgICAgaWYgKHJlY292ZXJlZCkgcmV0dXJuCiAgICAgIGF3YWl0ICh0ZXh0ID8gc2F2ZSh0cnVlKSA6IGRpc2NhcmQoKSkKICAgICAgYXdhaXQgc2VuZCh7IHR5cGU6ICdlcnJvcicsIGNvZGU6IGZhaWx1cmUuY29kZSwgbWVzc2FnZTogZmFpbHVyZS5tZXNzYWdlIH0pCiAgICB9IGZpbmFsbHkgewogICAgICByZWxlYXNlKCkKICAgIH0KICB9Cn0pCg==
+// POST /api/chat: one user turn in, one streamed reply out. The reply is a
+// server-sent event stream of ChatEvent JSON (shared/types.ts). The browser
+// never talks to the Freebuff API; this route does, with the Worker's key.
+
+import { Hono } from 'hono'
+import { streamSSE, type SSEStreamingApi } from 'hono/streaming'
+
+import { DAILY_MESSAGE_LIMIT, DEFAULT_MODEL, MAX_CONTEXT_MESSAGES, MAX_MESSAGE_CHARS, SYSTEM_PROMPT } from '../../shared/config'
+import type { ChatEvent, Message } from '../../shared/types'
+import { AiError, aiConfigured, complete, isModelId, type ChatMessage } from '../ai'
+import { completeExternal, externalConfigured, type ExternalProvider } from '../externalAi'
+import { id, mapConversation, mapMessage, now, repliesToday, titleFrom, utcDay } from '../db'
+import type { AppContext } from '../env'
+
+export const chat = new Hono<AppContext>()
+
+type Input = { conversationId?: unknown; content?: unknown; model?: unknown; provider?: unknown; regenerate?: unknown }
+
+// Replies in flight per user in this isolate (start times, so a slot that was
+// never released still expires). A cheap brake on a tab that fires requests
+// in parallel; the daily limit and the key's own spend limits are the real
+// ceilings.
+const inflight = new Map<string, number[]>()
+const MAX_INFLIGHT = 2
+const INFLIGHT_TTL = 5 * 60_000
+const inflightCount = (owner: string) => {
+  const live = (inflight.get(owner) ?? []).filter((at) => Date.now() - at < INFLIGHT_TTL)
+  if (live.length) inflight.set(owner, live)
+  else inflight.delete(owner)
+  return live.length
+}
+
+// A write that does not complete in this long means the reader is gone:
+// runtimes do not all report a closed connection, and a blocked write would
+// otherwise hold the upstream request (and the credits it spends) open.
+const WRITE_TIMEOUT = 10_000
+
+chat.post('/', async (c) => {
+  const db = c.get('db')
+  const owner = c.get('user').sub
+  const anyExternal = externalConfigured(c.env, 'ollama') || externalConfigured(c.env, 'server') || externalConfigured(c.env, 'openrouter')
+  if (!aiConfigured(c.env) && !anyExternal) return c.json({ error: 'not_configured', message: 'No AI provider is configured yet.' }, 503)
+
+  const input = await c.req.json<Input>().catch(() => ({}) as Input)
+  const regenerate = input.regenerate === true
+  const content = typeof input.content === 'string' ? input.content.replace(/\r\n?/g, '\n').trim() : ''
+  if (!regenerate && !content) return c.json({ error: 'empty', message: 'Write a message first.' }, 400)
+  if (content.length > MAX_MESSAGE_CHARS) return c.json({ error: 'too_long', message: `Messages can be up to ${MAX_MESSAGE_CHARS.toLocaleString()} characters.` }, 400)
+  if (input.model !== undefined && (typeof input.model !== 'string' || input.model.length === 0 || input.model.length > 128)) return c.json({ error: 'model', message: 'Unknown model.' }, 400)
+  const providerRaw = input.provider
+  const provider: ExternalProvider | 'freebuff' | undefined =
+    providerRaw === 'ollama' || providerRaw === 'server' || providerRaw === 'openrouter' || providerRaw === 'freebuff' ? providerRaw : undefined
+  if (providerRaw !== undefined && provider === undefined) return c.json({ error: 'provider', message: 'Unknown provider.' }, 400)
+  if (input.conversationId !== undefined && typeof input.conversationId !== 'string') return c.json({ error: 'conversation', message: 'Invalid conversation.' }, 400)
+
+  if (inflightCount(owner) >= MAX_INFLIGHT) return c.json({ error: 'busy', message: 'Wait for the current reply to finish.' }, 429)
+  const used = await repliesToday(db, owner)
+  if (used >= DAILY_MESSAGE_LIMIT) {
+    return c.json({ error: 'limit', message: `You have reached today's limit of ${DAILY_MESSAGE_LIMIT} replies.`, resetsAt: utcDay().end }, 429)
+  }
+
+  // The conversation: existing, or created from this first message.
+  const t = now()
+  let conversationRow = input.conversationId
+    ? await db.prepare(`SELECT * FROM conversations WHERE owner_sub = ? AND id = ?`).bind(owner, input.conversationId).first<Record<string, unknown>>()
+    : null
+  if (input.conversationId && !conversationRow) return c.json({ error: 'not_found', message: 'This chat no longer exists.' }, 404)
+  if (regenerate && !conversationRow) return c.json({ error: 'conversation', message: 'Nothing to regenerate.' }, 400)
+  const existingModel = conversationRow?.model
+  const requestedModel = typeof input.model === 'string' ? input.model : ''
+  const model = requestedModel || (typeof existingModel === 'string' && existingModel ? existingModel : DEFAULT_MODEL)
+  const requestedProvider = provider
+  const resolvedProvider: ExternalProvider | 'freebuff' =
+    requestedProvider ??
+    (isModelId(model) ? 'freebuff' : model.includes('/') ? 'openrouter' : externalConfigured(c.env, 'server') ? 'server' : 'ollama')
+  const statements: D1PreparedStatement[] = []
+  if (!conversationRow) {
+    conversationRow = { id: id(), owner_sub: owner, title: titleFrom(content), model, created_at: t, updated_at: t }
+    statements.push(
+      db.prepare(`INSERT INTO conversations (id, owner_sub, title, model, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)`).bind(conversationRow.id, owner, conversationRow.title, model, t, t),
+    )
+  } else {
+    conversationRow.model = model
+    conversationRow.updated_at = t
+    statements.push(db.prepare(`UPDATE conversations SET model = ?, updated_at = ? WHERE owner_sub = ? AND id = ?`).bind(model, t, owner, input.conversationId))
+  }
+  const conversation = mapConversation(conversationRow)
+
+  // History the model sees, oldest first, bounded.
+  const history = (
+    await db
+      .prepare(`SELECT * FROM messages WHERE owner_sub = ? AND conversation_id = ? ORDER BY created_at DESC LIMIT ?`)
+      .bind(owner, conversation.id, MAX_CONTEXT_MESSAGES)
+      .all()
+  ).results.map((r) => mapMessage(r as Record<string, unknown>)).reverse()
+
+  let userMessage: Message
+  if (regenerate) {
+    // Drop everything after the last user message and answer it again.
+    const lastUser = [...history].reverse().find((m) => m.role === 'user')
+    if (!lastUser) return c.json({ error: 'conversation', message: 'Nothing to regenerate.' }, 400)
+    userMessage = lastUser
+    statements.push(db.prepare(`DELETE FROM messages WHERE owner_sub = ? AND conversation_id = ? AND created_at > ?`).bind(owner, conversation.id, lastUser.createdAt))
+    history.splice(history.indexOf(lastUser) + 1)
+  } else {
+    userMessage = { id: id(), conversationId: conversation.id, role: 'user', content, model: null, interrupted: false, createdAt: t }
+    statements.push(
+      db.prepare(`INSERT INTO messages (id, owner_sub, conversation_id, role, content, model, created_at) VALUES (?, ?, ?, 'user', ?, NULL, ?)`).bind(userMessage.id, owner, conversation.id, content, t),
+    )
+    history.push(userMessage)
+  }
+  // The reply's row exists from the start (empty), so it counts toward today's
+  // limit while streaming and the app knows its id before the first token.
+  const assistantMessageId = id()
+  const replyAt = t + 1
+  statements.push(
+    db.prepare(`INSERT INTO messages (id, owner_sub, conversation_id, role, content, model, created_at) VALUES (?, ?, ?, 'assistant', '', ?, ?)`).bind(assistantMessageId, owner, conversation.id, model, replyAt),
+  )
+  await db.batch(statements)
+
+  const prompt: ChatMessage[] = [{ role: 'system', content: SYSTEM_PROMPT }, ...history.slice(-MAX_CONTEXT_MESSAGES).map((m) => ({ role: m.role, content: m.content }))]
+
+  const startedAt = Date.now()
+  inflight.set(owner, [...(inflight.get(owner) ?? []), startedAt])
+  const release = () => {
+    const rest = (inflight.get(owner) ?? []).filter((at) => at !== startedAt)
+    if (rest.length) inflight.set(owner, rest)
+    else inflight.delete(owner)
+  }
+
+  c.header('Cache-Control', 'private, no-store')
+  return streamSSE(c, async (stream) => {
+    // The whole reply runs under waitUntil: when the reader goes away the
+    // runtime drops the request's other work, and this is what stops the
+    // upstream request and records what arrived. It is registered before
+    // the first byte is sent.
+    const work = generate(stream)
+    c.executionCtx.waitUntil(work)
+    await work
+  })
+
+  async function generate(stream: SSEStreamingApi) {
+    const controller = new AbortController()
+    let text = ''
+    let gone = false
+    // Resolves false once the reader has stopped taking data: the runtime
+    // cancelled the stream, or a write sat unanswered for WRITE_TIMEOUT.
+    const send = (event: ChatEvent) => {
+      let timer: ReturnType<typeof setTimeout> | undefined
+      return Promise.race([
+        stream.writeSSE({ data: JSON.stringify(event) }).then(() => !stream.aborted),
+        new Promise<boolean>((resolve) => {
+          timer = setTimeout(() => resolve(false), WRITE_TIMEOUT)
+        }),
+      ]).finally(() => clearTimeout(timer))
+    }
+    const save = (interrupted: boolean) =>
+      db.prepare(`UPDATE messages SET content = ?, interrupted = ? WHERE owner_sub = ? AND id = ?`).bind(text, interrupted ? 1 : 0, owner, assistantMessageId).run()
+    const discard = () => db.prepare(`DELETE FROM messages WHERE owner_sub = ? AND id = ?`).bind(owner, assistantMessageId).run()
+    // The user stopped or left: stop upstream, keep what arrived (or nothing).
+    const abandon = async () => {
+      if (gone) return
+      gone = true
+      controller.abort()
+      await (text ? save(true) : discard())
+    }
+    stream.onAbort(() => void abandon())
+
+    try {
+      if (!(await send({ type: 'start', conversation, userMessage, assistantMessageId }))) return await abandon()
+      const useFreebuff = resolvedProvider === 'freebuff' && isModelId(model) && aiConfigured(c.env)
+      // Catalog ids carry a provider prefix (e.g. "openrouter:google/..."),
+      // but providers expect the bare model name, so strip it here.
+      const providerModel = (m: string, p: string) => (m.startsWith(`${p}:`) ? m.slice(p.length + 1) : m)
+      const externalModel = providerModel(model, resolvedProvider === 'freebuff' ? 'server' : resolvedProvider)
+      const stream = useFreebuff
+        ? complete(c.env, { model: model as any, messages: prompt, signal: controller.signal })
+        : completeExternal(c.env, { provider: (resolvedProvider === 'freebuff' ? 'server' : resolvedProvider) as ExternalProvider, model: externalModel, messages: prompt, signal: controller.signal })
+      for await (const piece of stream) {
+        if (gone) return
+        text += piece
+        if (!(await send({ type: 'delta', text: piece }))) return await abandon()
+      }
+      if (gone) return
+      await save(false)
+      const message: Message = { id: assistantMessageId, conversationId: conversation.id, role: 'assistant', content: text, model, interrupted: false, createdAt: replyAt }
+      await send({ type: 'done', message, usage: { used: used + 1, limit: DAILY_MESSAGE_LIMIT, resetsAt: utcDay().end } })
+    } catch (error) {
+      if (gone) return
+      const failure = error instanceof AiError ? error : new AiError('unavailable', 'Something went wrong. Try again.', 502)
+      if (!(error instanceof AiError)) console.error(error)
+      // If the chosen provider failed (busy/network/unavailable), try the other
+      // configured providers (remote <-> local/hosted) before giving up.
+      const tried = new Set<string>([resolvedProvider])
+      const order: (ExternalProvider | 'freebuff')[] = []
+      if (isModelId(model) && aiConfigured(c.env)) order.push('freebuff')
+      if (externalConfigured(c.env, 'server')) order.push('server')
+      if (externalConfigured(c.env, 'ollama')) order.push('ollama')
+      if (externalConfigured(c.env, 'openrouter')) order.push('openrouter')
+      let recovered = false
+      for (const next of order) {
+        if (tried.has(next)) continue
+        tried.add(next)
+        try {
+          const nextModel = next === 'freebuff' ? DEFAULT_MODEL : next === 'server' ? (c.env.AI_SERVER_MODEL || 'omer-local') : next === 'ollama' ? (c.env.OLLAMA_MODEL || 'llama3.2') : 'google/gemma-4-31b-it:free'
+          const stream = next === 'freebuff'
+            ? complete(c.env, { model: nextModel as any, messages: prompt, signal: controller.signal })
+            : completeExternal(c.env, { provider: next as ExternalProvider, model: nextModel, messages: prompt, signal: controller.signal })
+          let first = true
+          for await (const piece of stream) {
+            if (gone) return
+            if (first) {
+              text += `\n\n_Fell back to ${next} AI._\n\n`
+              first = false
+              if (!(await send({ type: 'delta', text: `\n\n_Fell back to ${next} AI._\n\n` }))) return await abandon()
+            }
+            text += piece
+            if (!(await send({ type: 'delta', text: piece }))) return await abandon()
+          }
+          if (gone) return
+          await save(false)
+          const message: Message = { id: assistantMessageId, conversationId: conversation.id, role: 'assistant', content: text, model: nextModel, interrupted: false, createdAt: replyAt }
+          await send({ type: 'done', message, usage: { used: used + 1, limit: DAILY_MESSAGE_LIMIT, resetsAt: utcDay().end } })
+          recovered = true
+          break
+        } catch {
+          // try next provider
+        }
+      }
+      if (recovered) return
+      await (text ? save(true) : discard())
+      await send({ type: 'error', code: failure.code, message: failure.message })
+    } finally {
+      release()
+    }
+  }
+})
