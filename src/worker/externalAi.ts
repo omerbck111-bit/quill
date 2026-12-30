@@ -1,1 +1,165 @@
-aW1wb3J0IHR5cGUgeyBFbnYgfSBmcm9tICcuL2VudicKaW1wb3J0IHR5cGUgeyBDaGF0TWVzc2FnZSB9IGZyb20gJy4vYWknCmltcG9ydCB7IEFpRXJyb3IgfSBmcm9tICcuL2FpJwoKZXhwb3J0IHR5cGUgRXh0ZXJuYWxQcm92aWRlciA9ICdvbGxhbWEnIHwgJ3NlcnZlcicgfCAnb3BlbnJvdXRlcicKCmV4cG9ydCBjbGFzcyBFeHRlcm5hbEFpRXJyb3IgZXh0ZW5kcyBBaUVycm9yIHsKICBjb25zdHJ1Y3Rvcihjb2RlOiBzdHJpbmcsIG1lc3NhZ2U6IHN0cmluZywgc3RhdHVzID0gNTAyLCByZXRyeWFibGUgPSB0cnVlKSB7CiAgICBzdXBlcihjb2RlLCBtZXNzYWdlLCBzdGF0dXMsIHJldHJ5YWJsZSkKICB9Cn0KCmZ1bmN0aW9uIGJhc2UoZW52OiBFbnYsIHByb3ZpZGVyOiBFeHRlcm5hbFByb3ZpZGVyKTogc3RyaW5nIHsKICBpZiAocHJvdmlkZXIgPT09ICdvbGxhbWEnKSByZXR1cm4gKGVudi5PTExBTUFfVVJMIHx8ICdodHRwOi8vbG9jYWxob3N0OjExNDM0JykucmVwbGFjZSgvXC8kLywgJycpCiAgaWYgKHByb3ZpZGVyID09PSAnc2VydmVyJykgcmV0dXJuIChlbnYuQUlfU0VSVkVSX1VSTCB8fCAnJykucmVwbGFjZSgvXC8kLywgJycpCiAgcmV0dXJuIChlbnYuT1BFTlJPVVRFUl9CQVNFX1VSTCB8fCAnaHR0cHM6Ly9vcGVucm91dGVyLmFpL2FwaS92MScpLnJlcGxhY2UoL1wvJC8sICcnKQp9CgpmdW5jdGlvbiBhcGlLZXkoZW52OiBFbnYsIHByb3ZpZGVyOiBFeHRlcm5hbFByb3ZpZGVyKTogc3RyaW5nIHwgdW5kZWZpbmVkIHsKICBpZiAocHJvdmlkZXIgPT09ICdzZXJ2ZXInKSByZXR1cm4gZW52LkFJX1NFUlZFUl9BUElfS0VZCiAgaWYgKHByb3ZpZGVyID09PSAnb3BlbnJvdXRlcicpIHJldHVybiBlbnYuT1BFTlJPVVRFUl9BUElfS0VZCiAgcmV0dXJuIHVuZGVmaW5lZAp9CgpleHBvcnQgZnVuY3Rpb24gZXh0ZXJuYWxDb25maWd1cmVkKGVudjogRW52LCBwcm92aWRlcjogRXh0ZXJuYWxQcm92aWRlcik6IGJvb2xlYW4gewogIGlmIChwcm92aWRlciA9PT0gJ29sbGFtYScpIHJldHVybiB0cnVlIC8vIGNoZWNrZWQgYXQgcnVudGltZQogIGlmIChwcm92aWRlciA9PT0gJ3NlcnZlcicpIHJldHVybiBCb29sZWFuKGVudi5BSV9TRVJWRVJfVVJMKQogIHJldHVybiBCb29sZWFuKGVudi5PUEVOUk9VVEVSX0FQSV9LRVkpCn0KCi8vIC0tLS0gT2xsYW1hIG5hdGl2ZSAoTkRKU09OIHN0cmVhbSkgLS0tLQphc3luYyBmdW5jdGlvbiogY29tcGxldGVPbGxhbWEoZW52OiBFbnYsIGlucHV0OiB7IG1vZGVsOiBzdHJpbmc7IG1lc3NhZ2VzOiBDaGF0TWVzc2FnZVtdOyBzaWduYWw/OiBBYm9ydFNpZ25hbCB9KTogQXN5bmNHZW5lcmF0b3I8c3RyaW5nPiB7CiAgY29uc3QgdXJsID0gYmFzZShlbnYsICdvbGxhbWEnKQogIGNvbnN0IHRpbWVvdXQgPSBBYm9ydFNpZ25hbC50aW1lb3V0KDI0MF8wMDApCiAgY29uc3Qgc2lnbmFsID0gaW5wdXQuc2lnbmFsID8gQWJvcnRTaWduYWwuYW55KFtpbnB1dC5zaWduYWwsIHRpbWVvdXRdKSA6IHRpbWVvdXQKICBsZXQgcmVzcG9uc2U6IFJlc3BvbnNlCiAgdHJ5IHsKICAgIHJlc3BvbnNlID0gYXdhaXQgZmV0Y2goYCR7dXJsfS9hcGkvY2hhdGAsIHsKICAgICAgbWV0aG9kOiAnUE9TVCcsCiAgICAgIGhlYWRlcnM6IHsgJ2NvbnRlbnQtdHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJyB9LAogICAgICBib2R5OiBKU09OLnN0cmluZ2lmeSh7IG1vZGVsOiBpbnB1dC5tb2RlbCwgbWVzc2FnZXM6IGlucHV0Lm1lc3NhZ2VzLm1hcCgobSkgPT4gKHsgcm9sZTogbS5yb2xlLCBjb250ZW50OiBtLmNvbnRlbnQgfSkpLCBzdHJlYW06IHRydWUgfSksCiAgICAgIHNpZ25hbCwKICAgIH0pCiAgfSBjYXRjaCAoZSkgewogICAgaWYgKGlucHV0LnNpZ25hbD8uYWJvcnRlZCkgcmV0dXJuCiAgICBpZiAodGltZW91dC5hYm9ydGVkKSB0aHJvdyBuZXcgRXh0ZXJuYWxBaUVycm9yKCd0aW1lb3V0JywgJ09sbGFtYSB0b29rIHRvbyBsb25nLicsIDUwNCkKICAgIHRocm93IG5ldyBFeHRlcm5hbEFpRXJyb3IoJ25ldHdvcmsnLCAnQ291bGQgbm90IHJlYWNoIE9sbGFtYS4nLCA1MDMpCiAgfQogIGlmICghcmVzcG9uc2Uub2spIHsKICAgIGxldCBkZXRhaWwgPSAnJwogICAgdHJ5IHsgZGV0YWlsID0gYXdhaXQgcmVzcG9uc2UudGV4dCgpIH0gY2F0Y2gge30KICAgIHRocm93IG5ldyBFeHRlcm5hbEFpRXJyb3IoJ3VuYXZhaWxhYmxlJywgZGV0YWlsIHx8ICdPbGxhbWEgcmVxdWVzdCBmYWlsZWQuJywgcmVzcG9uc2Uuc3RhdHVzKQogIH0KICBpZiAoIXJlc3BvbnNlLmJvZHkpIHRocm93IG5ldyBFeHRlcm5hbEFpRXJyb3IoJ21hbGZvcm1lZCcsICdObyByZXBseSBib2R5LicsIDUwMikKICBjb25zdCByZWFkZXIgPSByZXNwb25zZS5ib2R5LnBpcGVUaHJvdWdoKG5ldyBUZXh0RGVjb2RlclN0cmVhbSgpKS5nZXRSZWFkZXIoKQogIGxldCBidWYgPSAnJwogIHRyeSB7CiAgICB3aGlsZSAodHJ1ZSkgewogICAgICBjb25zdCB7IHZhbHVlLCBkb25lIH0gPSBhd2FpdCByZWFkZXIucmVhZCgpCiAgICAgIGlmIChkb25lKSBicmVhawogICAgICBidWYgKz0gdmFsdWUKICAgICAgbGV0IGlkeDogbnVtYmVyCiAgICAgIHdoaWxlICgoaWR4ID0gYnVmLmluZGV4T2YoJ1xuJykpICE9PSAtMSkgewogICAgICAgIGNvbnN0IGxpbmUgPSBidWYuc2xpY2UoMCwgaWR4KS50cmltKCkKICAgICAgICBidWYgPSBidWYuc2xpY2UoaWR4ICsgMSkKICAgICAgICBpZiAoIWxpbmUpIGNvbnRpbnVlCiAgICAgICAgdHJ5IHsKICAgICAgICAgIGNvbnN0IGogPSBKU09OLnBhcnNlKGxpbmUpIGFzIHsgbWVzc2FnZT86IHsgY29udGVudD86IHN0cmluZyB9OyBkb25lPzogYm9vbGVhbjsgZXJyb3I/OiBzdHJpbmcgfQogICAgICAgICAgaWYgKGouZXJyb3IpIHRocm93IG5ldyBFeHRlcm5hbEFpRXJyb3IoJ3VuYXZhaWxhYmxlJywgai5lcnJvciwgNTAyKQogICAgICAgICAgaWYgKGoubWVzc2FnZT8uY29udGVudCkgeWllbGQgai5tZXNzYWdlLmNvbnRlbnQKICAgICAgICAgIGlmIChqLmRvbmUpIHJldHVybgogICAgICAgIH0gY2F0Y2ggKGUpIHsKICAgICAgICAgIGlmIChlIGluc3RhbmNlb2YgRXh0ZXJuYWxBaUVycm9yKSB0aHJvdyBlCiAgICAgICAgfQogICAgICB9CiAgICB9CiAgfSBjYXRjaCAoZSkgewogICAgaWYgKGUgaW5zdGFuY2VvZiBFeHRlcm5hbEFpRXJyb3IpIHRocm93IGUKICAgIGlmIChpbnB1dC5zaWduYWw/LmFib3J0ZWQpIHJldHVybgogICAgaWYgKHRpbWVvdXQuYWJvcnRlZCkgdGhyb3cgbmV3IEV4dGVybmFsQWlFcnJvcigndGltZW91dCcsICdPbGxhbWEgdG9vayB0b28gbG9uZy4nLCA1MDQpCiAgICB0aHJvdyBuZXcgRXh0ZXJuYWxBaUVycm9yKCdpbnRlcnJ1cHRlZCcsICdSZXBseSBpbnRlcnJ1cHRlZC4nLCA1MDIpCiAgfSBmaW5hbGx5IHsKICAgIHJlYWRlci5yZWxlYXNlTG9jaygpCiAgfQp9CgovLyAtLS0tIE9wZW5BSS1jb21wYXRpYmxlIChzZXJ2ZXIgLyBvcGVucm91dGVyKSAtLS0tCmFzeW5jIGZ1bmN0aW9uKiBjb21wbGV0ZU9wZW5BaUNvbXBhdGlibGUoZW52OiBFbnYsIHByb3ZpZGVyOiAnc2VydmVyJyB8ICdvcGVucm91dGVyJywgaW5wdXQ6IHsgbW9kZWw6IHN0cmluZzsgbWVzc2FnZXM6IENoYXRNZXNzYWdlW107IHNpZ25hbD86IEFib3J0U2lnbmFsIH0pOiBBc3luY0dlbmVyYXRvcjxzdHJpbmc+IHsKICBjb25zdCB1cmwgPSBiYXNlKGVudiwgcHJvdmlkZXIpCiAgaWYgKCF1cmwpIHRocm93IG5ldyBFeHRlcm5hbEFpRXJyb3IoJ25vdF9jb25maWd1cmVkJywgYCR7cHJvdmlkZXJ9IGlzIG5vdCBjb25maWd1cmVkLmAsIDUwMywgZmFsc2UpCiAgY29uc3Qga2V5ID0gYXBpS2V5KGVudiwgcHJvdmlkZXIpCiAgY29uc3QgdGltZW91dCA9IEFib3J0U2lnbmFsLnRpbWVvdXQoMjQwXzAwMCkKICBjb25zdCBzaWduYWwgPSBpbnB1dC5zaWduYWwgPyBBYm9ydFNpZ25hbC5hbnkoW2lucHV0LnNpZ25hbCwgdGltZW91dF0pIDogdGltZW91dAogIGNvbnN0IGhlYWRlcnM6IFJlY29yZDxzdHJpbmcsIHN0cmluZz4gPSB7ICdjb250ZW50LXR5cGUnOiAnYXBwbGljYXRpb24vanNvbicsIGFjY2VwdDogJ3RleHQvZXZlbnQtc3RyZWFtJyB9CiAgaWYgKGtleSkgaGVhZGVycy5hdXRob3JpemF0aW9uID0gYEJlYXJlciAke2tleX1gCiAgbGV0IHJlc3BvbnNlOiBSZXNwb25zZQogIHRyeSB7CiAgICByZXNwb25zZSA9IGF3YWl0IGZldGNoKGAke3VybH0vY2hhdC9jb21wbGV0aW9uc2AsIHsKICAgICAgbWV0aG9kOiAnUE9TVCcsCiAgICAgIGhlYWRlcnMsCiAgICAgIGJvZHk6IEpTT04uc3RyaW5naWZ5KHsgbW9kZWw6IGlucHV0Lm1vZGVsLCBtZXNzYWdlczogaW5wdXQubWVzc2FnZXMubWFwKChtKSA9PiAoeyByb2xlOiBtLnJvbGUsIGNvbnRlbnQ6IG0uY29udGVudCB9KSksIG1heF90b2tlbnM6IDIwNDgsIHN0cmVhbTogdHJ1ZSB9KSwKICAgICAgc2lnbmFsLAogICAgfSkKICB9IGNhdGNoIChlKSB7CiAgICBpZiAoaW5wdXQuc2lnbmFsPy5hYm9ydGVkKSByZXR1cm4KICAgIGlmICh0aW1lb3V0LmFib3J0ZWQpIHRocm93IG5ldyBFeHRlcm5hbEFpRXJyb3IoJ3RpbWVvdXQnLCAnTW9kZWwgdG9vayB0b28gbG9uZy4nLCA1MDQpCiAgICB0aHJvdyBuZXcgRXh0ZXJuYWxBaUVycm9yKCduZXR3b3JrJywgYENvdWxkIG5vdCByZWFjaCAke3Byb3ZpZGVyfS5gLCA1MDMpCiAgfQogIGlmICghcmVzcG9uc2Uub2spIHsKICAgIGxldCBkZXRhaWwgPSAnJwogICAgdHJ5IHsgY29uc3QgYiA9IGF3YWl0IHJlc3BvbnNlLmpzb24oKSBhcyB7IGVycm9yPzogeyBtZXNzYWdlPzogc3RyaW5nIH0gfTsgZGV0YWlsID0gYi5lcnJvcj8ubWVzc2FnZSA/PyAnJyB9IGNhdGNoIHt9CiAgICBpZiAocmVzcG9uc2Uuc3RhdHVzID09PSA0MjkpIHsKICAgICAgLy8gT3BlblJvdXRlciByZXR1cm5zIGEgaGVscGZ1bCBoaW50IChlLmcuICJBZGQgMTAgY3JlZGl0cyB0byB1bmxvY2sgMTAwMCBmcmVlIG1vZGVsIHJlcXVlc3RzIHBlciBkYXkiKS4KICAgICAgLy8gU3VyZmFjZSBpdCBzbyB0aGUgdXNlciBrbm93cyBob3cgdG8gZml4IHRoZSBsaW1pdCBpbnN0ZWFkIG9mIGEgYmFyZSAiYnVzeSIuCiAgICAgIGNvbnN0IGhpbnQgPSBkZXRhaWwgJXx8IGAke3Byb3ZpZGVyfSBpcyBidXN5LmAKICAgICAgdGhyb3cgbmV3IEV4dGVybmFsQWlFcnJvcignYnVzeScsIGhpbnQsIDQyOSkKICAgIH0KICAgIGlmIChyZXNwb25zZS5zdGF0dXMgPj0gNTAwKSBIHJvdGhlciBFeHRlcm5hbEFpRXJyb3IoJ3VuYXZhaWxhYmxlJywgYCR7cHJvdmlkZXJ9IGlzIHVuYXZhaWxhYmxlLmAsIDUwMykKICAgIHRocm93IG5ldyBFeHRlcm5hbEFpRXJyb3IoJ3VuYXZhaWxhYmxlJywgZGV0YWlsIHx8IGAke3Byb3ZpZGVyfSByZXF1ZXN0IGZhaWxlZC5gLCA5cmVzcG9uc2Uuc3RhdHVzLCBmYWxzZSkKICB9CiAgaWYgKCFyZXNwb25zZS5ib2R5KSBIHJvdGhlciBFeHRlcm5hbEFpRXJyb3IoJ21hbGZvcm1lZCcsICdObyByZXBseSBib2R5LicsIDUwMikKICBjb25zdCByZWFkZXIgPSByZXNwb25zZS5ib2R5LnBpcGVUaHJvdWdoKG5ldyBUZXh0RGVjb2RlclN0cmVhbSgpKS5nZXRSZWFkZXIoKQogIGxldCBidWYgPSAnJwogIHRyeSB7CiAgICB3aGlsZSAodHJ1ZSkgewogICAgICBjb25zdCB7IHZhbHVlLCBkb25lIH0gPSBhd2FpdCByZWFkZXIucmVhZCgpCiAgICAgIGlmIChkb25lKSBicmVhawogICAgICBidWYgKz0gdmFsdWUKICAgICAgbGV0IGVuZDogbnVtYmVyCiAgICAgIHdoaWxlICgoZW5kID0gYnVmLmluZGV4T2YoJ1xuXG4nKSkgIT09IC0xKSB7CiAgICAgICAgY29uc3QgZXZlbnQgPSBidWYuc2xpY2UoMCwgZW5kKQogICAgICAgIGJ1ZiA9IGJ1Zi5zbGljZShlbmQgKyAyKQogICAgICAgIGNvbnN0IGRhdGEgPSBldmVudC5zcGxpdCgnXG4nKS5maWx0ZXIoKGwpID0+IGwuc3RhcnRzV2l0aCgnZGF0YTonKSkubWFwKChsKSA9PiBsLnNsaWNlKDUpLnRyaW0oKSkuam9pbignXG4nKQogICAgICAgIGlmICghZGF0YSB8fCBkYXRhID09PSAnW0RPTkVdJykgY29udGludWUKICAgICAgICB0cnkgewogICAgICAgICAgY29uc3QgY2h1bmsgPSBKU09OLnBhcnNlKGRhdGEpIGFzIHsgY2hvaWNlcz86IHsgZGVsdGE/OiB7IGNvbnRlbnQ/OiBzdHJpbmcgfCBudWxsIH0gfVtdOyBlcnJvcj86IHsgbWVzc2FnZT86IHN0cmluZyB9IH0KICAgICAgICAgIGlmIChjaHVuay5lcnJvcikgdGhyb3cgbmV3IEV4dGVybmFsQWlFcnJvcigndW5hdmFpbGFibGUnLCBjaHVuay5lcnJvci5tZXNzYWdlIHx8ICdNb2RlbCBlcnJvci4nLCA1MDIpCiAgICAgICAgICBjb25zdCB0ZXh0ID0gY2h1bmsuY2hvaWNlcz8uWzBdPy5kZWx0YT8uY29udGVudAogICAgICAgICAgaWYgKHRleHQpIHlpZWxkIHRleHQKICAgICAgICB9IGNhdGNoIChlKSB7CiAgICAgICAgICBpZiAoZSBpbnN0YW5jZW9mIEV4dGVybmFsQWlFcnJvcikgdGhyb3cgZQogICAgICAgIH0KICAgICAgfQogICAgfQogIH0gY2F0Y2ggKGUpIHsKICAgIGlmIChlIGluc3RhbmNlb2YgRXh0ZXJuYWxBaUVycm9yKSB0aHJvdyBlCiAgICBpZiAoaW5wdXQuc2lnbmFsPy5hYm9ydGVkKSByZXR1cm4KICAgIGlmICh0aW1lb3V0LmFib3J0ZWQpIHRocm93IG5ldyBFeHRlcm5hbEFpRXJyb3IoJ3RpbWVvdXQnLCAnTW9kZWwgdG9vayB0b28gbG9uZy4nLCA1MDQpCiAgICB0aHJvdyBuZXcgRXh0ZXJuYWxBaUVycm9yKCdpbnRlcnJ1cHRlZCcsICdSZXBseSBpbnRlcnJ1cHRlZC4nLCA1MDIpCiAgfSBmaW5hbGx5IHsKICAgIHJlYWRlci5yZWxlYXNlTG9jaygpCiAgfQp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24qIGNvbXBsZXRlRXh0ZXJuYWwoZW52OiBFbnYsIGlucHV0OiB7IHByb3ZpZGVyOiBFeHRlcm5hbFByb3ZpZGVyOyBtb2RlbDogc3RyaW5nOyBtZXNzYWdlczogQ2hhdE1lc3NhZ2VbXTsgc2lnbmFsPzogQWJvcnRTaWduYWwgfSk6IEFzeW5jR2VuZXJhdG9yPHN0cmluZz4gewogIGlmIChpbnB1dC5wcm92aWRlciA9PT0gJ29sbGFtYScpIHlpZWxkKiBjb21wbGV0ZU9sbGFtYShlbnYsIGlucHV0KQogIGVsc2UgeWllbGQqIGNvbXBsZXRlT3BlbkFpQ29tcGF0aWJsZShlbnYsIGlucHV0LnByb3ZpZGVyLCBpbnB1dCkKfQoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGV4dGVybmFsSGVhbHRoKGVudjogRW52KTogUHJvbWlzZTx7IG9sbGFtYTogYm9vbGVhbjsgc2VydmVyOiBib29sZWFuOyBvcGVucm91dGVyOiBib29sZWFuIH0+IHsKICBjb25zdCBvdXQgPSB7IG9sbGFtYTogZmFsc2UsIHNlcnZlcjogZmFsc2UsIG9wZW5yb3V0ZXI6IGZhbHNlIH0KICAvLyBPbGxhbWEKICB0cnkgewogICAgY29uc3QgciA9IGF3YWl0IGZldGNoKGAke2Jhc2UoZW52LCAnb2xsYW1hJyl9L2FwaS90YWdzYCwgeyBzaWduYWw6IEFib3J0U2lnbmFsLnRpbWVvdXQoMzAwMCkgfSkKICAgIG91dC5vbGxhbWEgPSByLm9rCiAgfSBjYXRjaCB7fQogIC8vIFNlcnZlcgogIGlmIChlbnYuQUlfU0VSVkVSX1VSTCkgewogICAgdHJ5IHsKICAgICAgY29uc3QgciA9IGF3YWl0IGZldGNoKGAke2Jhc2UoZW52LCAnc2VydmVyJyl9L21vZGVsc2AsIHsgaGVhZGVyczogZW52LkFJX1NFUlZFUl9BUElfS0VZID8geyBhdXRob3JpemF0aW9uOiBgQmVhcmVyICR7ZW52LkFJX1NFUlZFUl9BUElfS0VZfWAgfSA6IHt9LCBzaWduYWw6IEFib3J0U2lnbmFsLnRpbWVvdXQoMzAwMCkgfSkKICAgICAgb3V0LnNlcnZlciA9IHIub2sKICAgIH0gY2F0Y2ggewogICAgICAvLyB0cnkgL2hlYWx0aAogICAgICB0cnkgewogICAgICAgIGNvbnN0IHIgPSBhd2FpdCBmZXRjaChgJHtiYXNlKGVudiwgJ3NlcnZlcicpLnJlcGxhY2UoL1wvdjEkLywgJycpfS9oZWFsdGhgLCB7IHNpZ25hbDogQWJvcnRTaWduYWwudGltZW91dCgzMDAwKSB9KQogICAgICAgIG91dC5zZXJ2ZXIgPSByLm9rCiAgICAgIH0gY2F0Y2gge30KICAgIH0KICB9CiAgLy8gT3BlblJvdXRlcgogIGlmIChlbnYuT1BFTlJPVVRFUl9BUElfS0VZKSB7CiAgICB0cnkgewogICAgICBjb25zdCByID0gYXdhaXQgZmV0Y2goYCR7YmFzZShlbnYsICdvcGVucm91dGVyJyl9L21vZGVsc2AsIHsgaGVhZGVyczogeyBhdXRob3JpemF0aW9uOiBgQmVhcmVyICR7ZW52Lk9QRU5ST1VURVJfQVBJX0tFWX1gIH0sIHNpZ25hbDogQWJvcnRTaWduYWwudGltZW91dCg1MDAwKSB9KQogICAgICBvdXQub3BlbnJvdXRlciA9IHIub2sKICAgIH0gY2F0Y2gge30KICB9CiAgcmV0dXJuIG91dAp9Cg==
+import type { Env } from './env'
+import type { ChatMessage } from './ai'
+import { AiError } from './ai'
+
+export type ExternalProvider = 'ollama' | 'server' | 'openrouter'
+
+export interface ExternalConfig {
+  ollamaUrl?: string
+  ollamaModel?: string
+  serverUrl?: string
+  serverKey?: string
+  serverModel?: string
+  openrouterKey?: string
+  openrouterBaseUrl?: string
+}
+
+export function externalConfigured(env: Env, provider: ExternalProvider): boolean {
+  if (provider === 'ollama') return !!env.OLLAMA_URL
+  if (provider === 'server') return !!env.AI_SERVER_URL
+  if (provider === 'openrouter') return !!env.OPENROUTER_API_KEY
+  return false
+}
+
+export function getExternalConfig(env: Env): ExternalConfig {
+  return {
+    ollamaUrl: env.OLLAMA_URL,
+    ollamaModel: env.OLLAMA_MODEL,
+    serverUrl: env.AI_SERVER_URL,
+    serverKey: env.AI_SERVER_API_KEY,
+    serverModel: env.AI_SERVER_MODEL,
+    openrouterKey: env.OPENROUTER_API_KEY,
+    openrouterBaseUrl: env.OPENROUTER_BASE_URL,
+  }
+}
+
+interface StreamOpts {
+  provider: ExternalProvider
+  model: string
+  messages: ChatMessage[]
+  signal?: AbortSignal
+}
+
+function sseLine(obj: Record<string, unknown>): string {
+  return `data: ${JSON.stringify(obj)}\n\n`
+}
+
+async function* streamOllama(env: Env, opts: StreamOpts): AsyncGenerator<string> {
+  const url = (env.OLLAMA_URL || 'http://localhost:11434').replace(/\/$/, '')
+  const model = opts.model || env.OLLAMA_MODEL || 'llama3.2'
+  const res = await fetch(`${url}/api/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model, messages: opts.messages, stream: true }),
+    signal: opts.signal,
+  })
+  if (!res.ok) {
+    const text = await res.text().catch(() => '')
+    throw new AiError('unavailable', `Ollama error ${res.status}: ${text.slice(0, 200)}`, res.status)
+  }
+  const reader = res.body?.getReader()
+  if (!reader) throw new AiError('unavailable', 'No response body from Ollama', 502)
+  const decoder = new TextDecoder()
+  let buffer = ''
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buffer += decoder.decode(value, { stream: true })
+    const lines = buffer.split('\n')
+    buffer = lines.pop() || ''
+    for (const line of lines) {
+      if (!line.trim()) continue
+      try {
+        const json = JSON.parse(line)
+        if (json.message?.content) yield json.message.content
+        if (json.done) return
+      } catch {
+        // skip malformed lines
+      }
+    }
+  }
+}
+
+async function* streamOpenAICompatible(env: Env, opts: StreamOpts): AsyncGenerator<string> {
+  const provider = opts.provider
+  let baseUrl: string
+  let apiKey: string | undefined
+  let model = opts.model
+
+  if (provider === 'server') {
+    baseUrl = (env.AI_SERVER_URL || '').replace(/\/$/, '')
+    apiKey = env.AI_SERVER_API_KEY
+    model = model || env.AI_SERVER_MODEL || 'gpt-4o-mini'
+  } else if (provider === 'openrouter') {
+    baseUrl = (env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/$/, '')
+    apiKey = env.OPENROUTER_API_KEY
+    // OpenRouter free models must include :free suffix
+    if (!model.endsWith(':free') && !model.includes('/')) model = model + ':free'
+  } else {
+    throw new AiError('unavailable', 'Unknown provider', 400)
+  }
+
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`
+  if (provider === 'openrouter') {
+    headers['HTTP-Referer'] = 'https://quill.app'
+    headers['X-Title'] = 'Quill'
+  }
+
+  const res = await fetch(`${baseUrl}/chat/completions`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      model,
+      messages: opts.messages.map(m => ({ role: m.role, content: m.content })),
+      stream: true,
+    }),
+    signal: opts.signal,
+  })
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => '')
+    let hint = ''
+    if (res.status === 429) {
+      try {
+        const json = JSON.parse(text)
+        const msg = json?.error?.message || json?.message || ''
+        if (msg) hint = ` ${msg}`
+      } catch { /* ignore */ }
+      if (!hint) hint = ' Rate limit exceeded. Try again later or add credits.'
+    }
+    throw new AiError('unavailable', `${provider} error ${res.status}:${hint}`, res.status)
+  }
+
+  const reader = res.body?.getReader()
+  if (!reader) throw new AiError('unavailable', 'No response body', 502)
+  const decoder = new TextDecoder()
+  let buffer = ''
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buffer += decoder.decode(value, { stream: true })
+    const lines = buffer.split('\n')
+    buffer = lines.pop() || ''
+    for (const line of lines) {
+      const trimmed = line.trim()
+      if (!trimmed || trimmed === 'data: [DONE]') continue
+      if (!trimmed.startsWith('data: ')) continue
+      try {
+        const json = JSON.parse(trimmed.slice(6))
+        const delta = json.choices?.[0]?.delta?.content
+        if (delta) yield delta
+      } catch {
+        // skip malformed
+      }
+    }
+  }
+}
+
+export async function* completeExternal(env: Env, opts: StreamOpts): AsyncGenerator<string> {
+  if (opts.provider === 'ollama') {
+    yield* streamOllama(env, opts)
+  } else {
+    yield* streamOpenAICompatible(env, opts)
+  }
+}
