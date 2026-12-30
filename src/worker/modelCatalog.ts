@@ -1,51 +1,55 @@
-import type { Env } from './env'
+// Seed catalog for the "model repository": a broad list of large open models
+// that can be served locally (Ollama / llama.cpp) or through free hosted
+// providers (OpenRouter). Stored in the `ai_models` D1 table. The user can
+// add more by inserting rows or by pulling models on their server.
 
-export interface CatalogModel {
+export type CatalogModel = {
   id: string
   name: string
-  provider: 'ollama' | 'server' | 'openrouter'
+  provider: 'ollama' | 'openrouter' | 'server'
+  model: string
   size?: string
-  description?: string
+  description: string
+  free: boolean
 }
 
-const OPENROUTER_FREE_MODELS: CatalogModel[] = [
-  { id: 'openrouter:google/gemma-4-31b-it:free', name: 'Gemma 4 31B', provider: 'openrouter', size: '31B', description: 'Google Gemma 4 31B instruction-tuned' },
-  { id: 'openrouter:google/gemma-4-26b-a4b-it:free', name: 'Gemma 4 26B', provider: 'openrouter', size: '26B', description: 'Google Gemma 4 26B MoE' },
-  { id: 'openrouter:nvidia/nemotron-3.5-lightning:free', name: 'Nemotron 3.5 Lightning', provider: 'openrouter', size: 'Lightning', description: 'NVIDIA Nemotron 3.5 Lightning' },
-  { id: 'openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', name: 'Nemotron 3 Nano Omni', provider: 'openrouter', size: '30B', description: 'NVIDIA Nemotron 3 Nano Omni 30B' },
-  { id: 'openrouter:nvidia/nemotron-3.5-super-vl:free', name: 'Nemotron 3.5 Super VL', provider: 'openrouter', size: 'Super', description: 'NVIDIA Nemotron 3.5 Super VL' },
-  { id: 'openrouter:nvidia/nemotron-3-ultra-550b-a55b:free', name: 'Nemotron 3 Ultra 550B', provider: 'openrouter', size: '550B', description: 'NVIDIA Nemotron 3 Ultra 550B MoE' },
-  { id: 'openrouter:z-ai/glm-5.3:free', name: 'GLM 5.3', provider: 'openrouter', size: 'GLM', description: 'Z-AI GLM 5.3' },
-  { id: 'openrouter:liquid/lfm-3-1.7b:free', name: 'LFM 3 1.7B', provider: 'openrouter', size: '1.7B', description: 'Liquid Foundation Model 3 1.7B' },
-  { id: 'openrouter:prime-intellect/intellect-4:free', name: 'Intellect 4', provider: 'openrouter', size: 'Intellect', description: 'Prime Intellect Intellect 4' },
+export const CATALOG_SEED: CatalogModel[] = [
+  { id: 'ollama:llama3.2:1b', name: 'Llama 3.2 1B', provider: 'ollama', model: 'llama3.2:1b', size: '1.3 GB', description: 'Tiny, fastest', free: true },
+  { id: 'ollama:llama3.2', name: 'Llama 3.2 3B', provider: 'ollama', model: 'llama3.2', size: '2.0 GB', description: 'Small and quick', free: true },
+  { id: 'ollama:llama3.1', name: 'Llama 3.1 8B', provider: 'ollama', model: 'llama3.1', size: '4.7 GB', description: 'Solid general model', free: true },
+  { id: 'ollama:llama3.1:70b', name: 'Llama 3.1 70B', provider: 'ollama', model: 'llama3.1:70b', size: '40 GB', description: 'Large, high quality', free: true },
+  { id: 'ollama:llama3.3', name: 'Llama 3.3 70B', provider: 'ollama', model: 'llama3.3', size: '43 GB', description: 'Latest Llama 70B', free: true },
+  { id: 'ollama:qwen2.5', name: 'Qwen 2.5 7B', provider: 'ollama', model: 'qwen2.5', size: '4.7 GB', description: 'Strong multilingual', free: true },
+  { id: 'ollama:qwen2.5:14b', name: 'Qwen 2.5 14B', provider: 'ollama', model: 'qwen2.5:14b', size: '9 GB', description: 'Better reasoning', free: true },
+  { id: 'ollama:qwen2.5:32b', name: 'Qwen 2.5 32B', provider: 'ollama', model: 'qwen2.5:32b', size: '20 GB', description: 'Large Qwen', free: true },
+  { id: 'ollama:qwen2.5:72b', name: 'Qwen 2.5 72B', provider: 'ollama', model: 'qwen2.5:72b', size: '47 GB', description: 'Top open Qwen', free: true },
+  { id: 'ollama:qwen2.5-coder', name: 'Qwen 2.5 Coder 7B', provider: 'ollama', model: 'qwen2.5-coder', size: '4.7 GB', description: 'Code-focused', free: true },
+  { id: 'ollama:deepseek-r1', name: 'DeepSeek R1 7B', provider: 'ollama', model: 'deepseek-r1', size: '4.7 GB', description: 'Reasoning model', free: true },
+  { id: 'ollama:deepseek-r1:14b', name: 'DeepSeek R1 14B', provider: 'ollama', model: 'deepseek-r1:14b', size: '9 GB', description: 'Reasoning, larger', free: true },
+  { id: 'ollama:deepseek-r1:32b', name: 'DeepSeek R1 32B', provider: 'ollama', model: 'deepseek-r1:32b', size: '20 GB', description: 'Strong reasoning', free: true },
+  { id: 'ollama:deepseek-r1:70b', name: 'DeepSeek R1 70B', provider: 'ollama', model: 'deepseek-r1:70b', size: '43 GB', description: 'Top reasoning', free: true },
+  { id: 'ollama:mistral', name: 'Mistral 7B', provider: 'ollama', model: 'mistral', size: '4.1 GB', description: 'Fast European model', free: true },
+  { id: 'ollama:mixtral', name: 'Mixtral 8x7B', provider: 'ollama', model: 'mixtral', size: '26 GB', description: 'Mixture of experts', free: true },
+  { id: 'ollama:gemma2', name: 'Gemma 2 9B', provider: 'ollama', model: 'gemma2', size: '5.4 GB', description: 'Google open model', free: true },
+  { id: 'ollama:gemma2:27b', name: 'Gemma 2 27B', provider: 'ollama', model: 'gemma2:27b', size: '16 GB', description: 'Larger Gemma', free: true },
+  { id: 'ollama:phi3', name: 'Phi-3 Mini', provider: 'ollama', model: 'phi3', size: '2.3 GB', description: 'Microsoft small model', free: true },
+  { id: 'ollama:phi3:medium', name: 'Phi-3 Medium', provider: 'ollama', model: 'phi3:medium', size: '7.9 GB', description: 'Microsoft medium', free: true },
+  { id: 'ollama:codellama', name: 'Code Llama 7B', provider: 'ollama', model: 'codellama', size: '3.8 GB', description: 'Code completion', free: true },
+  { id: 'ollama:starcoder2:7b', name: 'StarCoder2 7B', provider: 'ollama', model: 'starcoder2:7b', size: '4.0 GB', description: 'Code model', free: true },
+  { id: 'openrouter:google/gemma-4-31b-it:free', name: 'Gemma 4 31B (free)', provider: 'openrouter', model: 'google/gemma-4-31b-it:free', size: 'hosted', description: 'Free hosted, large', free: true },
+  { id: 'openrouter:google/gemma-4-26b-a4b-it:free', name: 'Gemma 4 26B (free)', provider: 'openrouter', model: 'google/gemma-4-26b-a4b-it:free', size: 'hosted', description: 'Free hosted MoE', free: true },
+  { id: 'openrouter:nvidia/nemotron-3.5-lightning:free', name: 'Nemotron 3.5 Lightning (free)', provider: 'openrouter', model: 'nvidia/nemotron-3.5-lightning:free', size: 'hosted', description: 'Free hosted, fast', free: true },
+  { id: 'openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', name: 'Nemotron 3 Nano Omni 30B (free)', provider: 'openrouter', model: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', size: 'hosted', description: 'Free hosted reasoning', free: true },
+  { id: 'openrouter:nvidia/nemotron-3.5-super-vl:free', name: 'Nemotron 3.5 Super VL (free)', provider: 'openrouter', model: 'nvidia/nemotron-3.5-super-vl:free', size: 'hosted', description: 'Free hosted multimodal', free: true },
+  { id: 'openrouter:nvidia/nemotron-3-ultra-550b-a55b:free', name: 'Nemotron 3 Ultra 550B (free)', provider: 'openrouter', model: 'nvidia/nemotron-3-ultra-550b-a55b:free', size: 'hosted', description: 'Free hosted very large', free: true },
+  { id: 'openrouter:z-ai/glm-5.3:free', name: 'GLM 5.3 (free)', provider: 'openrouter', model: 'z-ai/glm-5.3:free', size: 'hosted', description: 'Free hosted GLM', free: true },
+  { id: 'openrouter:liquid/lfm-3-1.7b:free', name: 'LFM 3 1.7B (free)', provider: 'openrouter', model: 'liquid/lfm-3-1.7b:free', size: 'hosted', description: 'Free hosted small', free: true },
+  { id: 'openrouter:prime-intellect/intellect-4:free', name: 'Intellect 4 (free)', provider: 'openrouter', model: 'prime-intellect/intellect-4:free', size: 'hosted', description: 'Free hosted', free: true },
+  { id: 'server:omer-local', name: 'Omer Local (Qwen 2.5 3B)', provider: 'server', model: 'omer-local', size: '1.9 GB', description: 'Hosted llama.cpp model', free: true },
 ]
 
-const OLLAMA_MODELS: CatalogModel[] = [
-  { id: 'ollama:llama3.2', name: 'Llama 3.2', provider: 'ollama', size: '3B', description: 'Meta Llama 3.2 3B' },
-  { id: 'ollama:llama3.1', name: 'Llama 3.1', provider: 'ollama', size: '8B', description: 'Meta Llama 3.1 8B' },
-  { id: 'ollama:mistral', name: 'Mistral', provider: 'ollama', size: '7B', description: 'Mistral 7B' },
-  { id: 'ollama:mixtral', name: 'Mixtral', provider: 'ollama', size: '8x7B', description: 'Mixtral 8x7B MoE' },
-  { id: 'ollama:codellama', name: 'Code Llama', provider: 'ollama', size: '7B', description: 'Code Llama 7B' },
-  { id: 'ollama:deepseek-coder', name: 'DeepSeek Coder', provider: 'ollama', size: '6.7B', description: 'DeepSeek Coder 6.7B' },
-  { id: 'ollama:qwen2.5', name: 'Qwen 2.5', provider: 'ollama', size: '7B', description: 'Qwen 2.5 7B' },
-  { id: 'ollama:phi3', name: 'Phi-3', provider: 'ollama', size: '3.8B', description: 'Microsoft Phi-3 Mini' },
-  { id: 'ollama:gemma2', name: 'Gemma 2', provider: 'ollama', size: '9B', description: 'Google Gemma 2 9B' },
-  { id: 'ollama:command-r', name: 'Command R', provider: 'ollama', size: '35B', description: 'Cohere Command R' },
-  { id: 'ollama:starcoder2', name: 'StarCoder 2', provider: 'ollama', size: '15B', description: 'BigCode StarCoder 2 15B' },
-  { id: 'ollama:dolphin-mixtral', name: 'Dolphin Mixtral', provider: 'ollama', size: '8x7B', description: 'Dolphin Mixtral 8x7B' },
-  { id: 'ollama:neural-chat', name: 'Neural Chat', provider: 'ollama', size: '7B', description: 'Intel Neural Chat 7B' },
-  { id: 'ollama:openchat', name: 'OpenChat', provider: 'ollama', size: '7B', description: 'OpenChat 7B' },
-  { id: 'ollama:vicuna', name: 'Vicuna', provider: 'ollama', size: '13B', description: 'Vicuna 13B' },
-  { id: 'ollama:orca-mini', name: 'Orca Mini', provider: 'ollama', size: '3B', description: 'Orca Mini 3B' },
-  { id: 'ollama:tinyllama', name: 'TinyLlama', provider: 'ollama', size: '1.1B', description: 'TinyLlama 1.1B' },
-  { id: 'ollama:deepseek-v3', name: 'DeepSeek V3', provider: 'ollama', size: '671B', description: 'DeepSeek V3 671B MoE' },
-  { id: 'ollama:deepseek-r1', name: 'DeepSeek R1', provider: 'ollama', size: '671B', description: 'DeepSeek R1 671B MoE' },
-  { id: 'ollama:qwen2.5-coder', name: 'Qwen 2.5 Coder', provider: 'ollama', size: '32B', description: 'Qwen 2.5 Coder 32B' },
-  { id: 'ollama:llama3.3', name: 'Llama 3.3', provider: 'ollama', size: '70B', description: 'Meta Llama 3.3 70B' },
-  { id: 'ollama:gemma3', name: 'Gemma 3', provider: 'ollama', size: '27B', description: 'Google Gemma 3 27B' },
-  { id: 'ollama:phi4', name: 'Phi-4', provider: 'ollama', size: '14B', description: 'Microsoft Phi-4 14B' },
-]
-
-export function getAllCatalogModels(): CatalogModel[] {
-  return [...OPENROUTER_FREE_MODELS, ...OLLAMA_MODELS]
-}
+export const PROVIDERS = [
+  { id: 'ollama', name: 'Ollama (self-hosted)', free: true },
+  { id: 'openrouter', name: 'OpenRouter (free hosted)', free: true },
+  { id: 'server', name: 'Hosted local server', free: true },
+] as const
