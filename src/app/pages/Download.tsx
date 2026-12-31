@@ -20,7 +20,8 @@ export function Download() {
             <DownloadIcon className="size-4" />
             Download APK
           </a>
-          <p className="mt-2 text-[12px] text-faint">File: /downloads/quill-app.apk (Android 8.0 and newer)</p>
+          <p className="mt-2 text-[12px] text-faint">File: /downloads/quill-app.apk (Android 7.0 and newer, version 1.1.0)</p>
+          <p className="mt-1 text-[12px] text-faint">Open the downloaded quill-app.apk on the phone. If the phone blocks it, allow "Install unknown apps" for your browser and tap Install.</p>
         </div>
 
         <div className="mt-6 rounded-card bg-surface p-5 shadow-card">
