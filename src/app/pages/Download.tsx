@@ -10,6 +10,20 @@ export function Download() {
         </p>
 
         <div className="mt-6 rounded-card bg-surface p-5 shadow-card">
+          <h2 className="text-[15px] font-medium">Android app (APK)</h2>
+          <p className="mt-1 text-[13px] text-muted">Install on your phone. The app opens the live Quill AI and signs in with Freebuff.</p>
+          <a
+            href="/downloads/quill-app.apk"
+            download
+            className="mt-4 inline-flex h-10 items-center gap-2 rounded-control bg-fg px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2e2c27]"
+          >
+            <DownloadIcon className="size-4" />
+            Download APK
+          </a>
+          <p className="mt-2 text-[12px] text-faint">File: /downloads/quill-app.apk (Android 8.0 and newer)</p>
+        </div>
+
+        <div className="mt-6 rounded-card bg-surface p-5 shadow-card">
           <h2 className="text-[15px] font-medium">Web app (this build)</h2>
           <p className="mt-1 text-[13px] text-muted">Download the built static bundle and serve it, or open index.html.</p>
           <a
