@@ -144,3 +144,11 @@ bun test tests
 - `src/app/pages/Settings.tsx`: shows "Keys: X/Y available" in hosted AI section.
 - Verified: `/api/status` reports `openrouterKeys: { total: 1, available: 1 }`; chat with exhausted OpenRouter auto-falls back to Ollama.
 - Typecheck: 0 errors. Build: passed.
+
+### 2026-12-31 (Android APK + hosted preview site)
+- Created Freebuff Site "Quill AI" (id 3f6a9c2d-2b7e-4f5a-9d1c-8e4b7a2f6c10). Preview URL: https://quill-ai-y2pbaf-preview.freebuff.site (published). Production URL: https://quill-ai-y2pbaf.freebuff.site (not deployed yet).
+- Preview env: added D1 binding DB; enabled Sign in with Freebuff (FREEBUFF_CLIENT_ID / FREEBUFF_ISSUER / APP_ORIGIN injected at deploy); set secret OPENROUTER_API_KEY. /api/status shows openrouter: true, openrouterKeys 1/1.
+- Built an Android APK: WebView wrapper (package com.quill.ai, version 1.0.0, minSdk 26, targetSdk 34) that opens the live preview site. Plain Chrome UA so Google sign-in accepts the WebView. Links to other hosts open in the browser; downloads use Android DownloadManager.
+- Build tooling (not in repo): JDK 17 + Android SDK commandline-tools + build-tools 34.0.0 + platforms;android-34 in ~/tools. APK project and build script: .scratchpad/android (build.sh; manual aapt2 / javac / d8 / zipalign / apksigner, no Gradle).
+- APK output: QuillAI.apk (also at public/downloads/quill-app.apk, served at /downloads/quill-app.apk). Signed with a local keystore (.scratchpad/android/build/quill.keystore); keep it to sign future updates with the same key.
+- Download page: added "Download APK" card.
